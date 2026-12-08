@@ -2,7 +2,7 @@ import Link from "next/link";
 import clsx from "clsx";
 import { ArrowUpRight } from "lucide-react";
 import { divisions, site } from "@/lib/site";
-import { tones } from "./ui";
+import { tones } from "./kit";
 import Image from "next/image";
 
 const focus = {

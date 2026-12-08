@@ -6,17 +6,15 @@
  * With neither configured, enquiries are written to the server log only.
  */
 
-const divisionLabels: Record<string, string> = {
-  "the-resilient-soul": "The Resilient Soul",
-  "southbridge-consulting": "Southbridge Consulting",
-  general: "General enquiry",
-};
+import { enquiryLabels, enquirySchema } from "@/lib/enquiry";
+
+type Delivered = { enquiry: keyof typeof enquiryLabels; name: string; email: string; phone: string; organisation: string; message: string; receivedAt: string };
 
 const escape = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
-async function sendEmail(enquiry: Record<string, string>) {
-  const label = divisionLabels[enquiry.enquiry] ?? enquiry.enquiry;
+async function sendEmail(enquiry: Delivered) {
+  const label = enquiryLabels[enquiry.enquiry];
   const rows = [
     ["Division", label],
     ["Name", enquiry.name],
@@ -53,20 +51,12 @@ export async function POST(request: Request) {
   // Honeypot: silently accept bot submissions without forwarding
   if (body.company_website) return Response.json({ ok: true });
 
-  const str = (v: unknown, max = 2000) => (typeof v === "string" ? v.trim().slice(0, max) : "");
-  const enquiry = {
-    enquiry: str(body.enquiry, 64) || "general",
-    name: str(body.name, 200),
-    email: str(body.email, 200),
-    phone: str(body.phone, 50),
-    organisation: str(body.organisation, 200),
-    message: str(body.message, 5000),
-    receivedAt: new Date().toISOString(),
-  };
-
-  if (!enquiry.name || !/^\S+@\S+\.\S+$/.test(enquiry.email) || !enquiry.message) {
-    return Response.json({ ok: false, error: "Missing required fields" }, { status: 422 });
+  const parsed = enquirySchema.safeParse(body);
+  if (!parsed.success) {
+    return Response.json({ ok: false, error: "Invalid enquiry", issues: parsed.error.issues.map((i) => i.path.join(".")) }, { status: 422 });
   }
+  const { enquiry: type, name, email, phone, organisation, message } = parsed.data;
+  const enquiry: Delivered = { enquiry: type, name, email, phone, organisation, message, receivedAt: new Date().toISOString() };
 
   const deliveries: Promise<Response>[] = [];
   if (process.env.RESEND_API_KEY && process.env.ENQUIRY_TO_EMAIL) deliveries.push(sendEmail(enquiry));

@@ -2,7 +2,8 @@
 
 Corporate website for The Big Sek Group and its divisions, The Resilient Soul and Southbridge Consulting. Built by Techvaults.
 
-- **Stack:** Next.js 16 (App Router, Cache Components), React 19, Tailwind CSS v4, lucide-react
+- **Stack:** Next.js 16 (App Router, Cache Components), React 19, Tailwind CSS v4, shadcn/ui (Radix), react-hook-form + zod, Lenis, lucide-react
+- **Components:** `src/components/ui/` (shadcn primitives, restyled to the brand). `kit.tsx` holds brand helpers, `motion.tsx` the motion toolkit (Reveal, Stagger, SplitText, Parallax, ScrollLine, Marquee, SmoothScroll)
 - **Fonts:** Newsreader (display) and Manrope (text) via `next/font`
 - **Design rationale and standards:** [`docs/TECHVAULTS-DESIGN-STANDARD.md`](docs/TECHVAULTS-DESIGN-STANDARD.md)
 

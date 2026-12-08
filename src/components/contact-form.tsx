@@ -1,47 +1,45 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import clsx from "clsx";
-import { ArrowRight, CheckCircle2, ChevronDown, Loader2 } from "lucide-react";
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { Controller, useForm, useWatch } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { ArrowRight, CheckCircle2, Loader2, RotateCcw } from "lucide-react";
+import { toast } from "sonner";
+import { cn } from "@/lib/utils";
+import { enquiryLabels, enquirySchema, enquiryTypes, type Enquiry, type EnquiryInput } from "@/lib/enquiry";
 import { divisions } from "@/lib/site";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
 
-type Status = "idle" | "sending" | "sent" | "error";
+const MESSAGE_MAX = 2000;
 
-const field =
-  "mt-2 block w-full rounded-xl border border-line bg-white px-4 py-3.5 text-base text-ink placeholder:text-muted/70 transition-colors focus:border-ink focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold aria-[invalid=true]:border-red-700";
-
-const enquiryOptions = [
-  ...divisions.map((d) => ({ value: d.slug, label: d.name })),
-  { value: "general", label: "General enquiry — The Big Sek Group" },
-];
+const sectorOf = (value: string) => divisions.find((d) => d.slug === value)?.sector ?? "The Big Sek Group";
 
 export function ContactForm() {
-  const enquiryRef = useRef<HTMLSelectElement>(null);
-  const [status, setStatus] = useState<Status>("idle");
-  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [sent, setSent] = useState<string | null>(null);
+  const form = useForm<EnquiryInput, unknown, Enquiry>({
+    resolver: zodResolver(enquirySchema),
+    mode: "onTouched",
+    defaultValues: { enquiry: "general", name: "", email: "", phone: "", organisation: "", message: "", company_website: "" },
+  });
+  const { register, control, handleSubmit, formState, setValue, reset } = form;
+  const { errors, isSubmitting } = formState;
+  const messageLength = (useWatch({ control, name: "message" }) ?? "").length;
 
   // Preselect the division when arriving from a division CTA (?enquiry=slug)
   useEffect(() => {
     const param = new URLSearchParams(window.location.search).get("enquiry");
-    if (param && enquiryRef.current && enquiryOptions.some((o) => o.value === param)) enquiryRef.current.value = param;
-  }, []);
-
-  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const form = e.currentTarget;
-    const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
-
-    const next: Record<string, string> = {};
-    if (!data.name?.trim()) next.name = "Please enter your name.";
-    if (!/^\S+@\S+\.\S+$/.test(data.email ?? "")) next.email = "Please enter a valid email address.";
-    if (!data.message?.trim()) next.message = "Please tell us briefly how we can help.";
-    setErrors(next);
-    if (Object.keys(next).length) {
-      form.querySelector<HTMLElement>(`[name="${Object.keys(next)[0]}"]`)?.focus();
-      return;
+    if (param && (enquiryTypes as readonly string[]).includes(param)) {
+      setValue("enquiry", param as Enquiry["enquiry"]);
     }
+  }, [setValue]);
 
-    setStatus("sending");
+  async function onSubmit(data: Enquiry) {
     try {
       const res = await fetch("/api/enquiry", {
         method: "POST",
@@ -49,159 +47,208 @@ export function ContactForm() {
         body: JSON.stringify(data),
       });
       if (!res.ok) throw new Error();
-      setStatus("sent");
-      form.reset();
+      setSent(data.name.split(" ")[0]);
+      toast.success("Enquiry sent", { description: `Routed to ${enquiryLabels[data.enquiry]}.` });
+      reset();
     } catch {
-      setStatus("error");
+      toast.error("We couldn’t send your enquiry", { description: "Please check your connection and try again." });
     }
   }
 
-  if (status === "sent") {
+  if (sent) {
     return (
-      <div role="status" className="rounded-3xl border border-line bg-white p-8 md:p-12">
-        <CheckCircle2 aria-hidden className="size-10 text-south" />
-        <h2 className="mt-6 text-h3">Thank you — your enquiry has been received.</h2>
-        <p className="mt-3 text-muted">
-          A member of our team will respond as soon as possible. Your details will be handled in confidence.
+      <div
+        role="status"
+        className="animate-in fade-in-0 zoom-in-95 rounded-3xl border border-line bg-white p-8 duration-700 ease-out-soft md:p-12"
+      >
+        <span className="grid size-14 place-items-center rounded-full bg-south-soft text-south-ink">
+          <CheckCircle2 aria-hidden className="size-7 animate-in zoom-in-50 delay-200 duration-700 fill-mode-both" />
+        </span>
+        <h2 className="mt-8 text-h3">Thank you, {sent}. Your enquiry has been received.</h2>
+        <p className="mt-3 max-w-lg text-muted">
+          A member of our team will respond as soon as possible. Everything you have shared will be handled in confidence.
         </p>
-        <button
-          type="button"
-          onClick={() => setStatus("idle")}
-          className="mt-8 font-semibold text-gold-ink underline underline-offset-4"
-        >
+        <Button variant="outline" className="mt-8" onClick={() => setSent(null)}>
+          <RotateCcw aria-hidden />
           Send another enquiry
-        </button>
+        </Button>
       </div>
     );
   }
 
   return (
-    <form noValidate onSubmit={onSubmit} className="rounded-3xl border border-line bg-white p-6 sm:p-8 md:p-12">
-      <div className="grid gap-6 sm:grid-cols-2">
-        <div className="relative sm:col-span-2">
-          <label htmlFor="enquiry" className="text-sm font-semibold">
-            Nature of enquiry
-          </label>
-          <select
-            id="enquiry"
-            name="enquiry"
-            ref={enquiryRef}
-            defaultValue="general"
-            className={clsx(field, "appearance-none pr-11")}
-          >
-            {enquiryOptions.map((o) => (
-              <option key={o.value} value={o.value}>
-                {o.label}
-              </option>
-            ))}
-          </select>
-            <ChevronDown aria-hidden className="pointer-events-none absolute bottom-4 right-4 size-5 text-ink/60" />
-        </div>
-
-        <Field label="Full name" name="name" autoComplete="name" error={errors.name} required />
-        <Field label="Email address" name="email" type="email" autoComplete="email" error={errors.email} required />
-        <Field label="Telephone (optional)" name="phone" type="tel" autoComplete="tel" />
-        <Field label="Organisation (optional)" name="organisation" autoComplete="organization" />
-
-        <div className="sm:col-span-2">
-          <label htmlFor="message" className="text-sm font-semibold">
-            How can we help? <span className="text-red-700" aria-hidden>*</span>
-          </label>
-          <textarea
-            id="message"
-            name="message"
-            rows={5}
-            required
-            aria-invalid={!!errors.message}
-            aria-describedby={errors.message ? "message-error" : undefined}
-            className={clsx(field, "resize-y")}
-          />
-          {errors.message && (
-            <p id="message-error" className="mt-2 text-sm text-red-700">
-              {errors.message}
-            </p>
+    <form
+      noValidate
+      onSubmit={handleSubmit(onSubmit)}
+      className="rounded-3xl border border-line bg-white p-6 shadow-[0_30px_80px_-50px_rgba(24,31,48,0.4)] sm:p-8 md:p-12"
+    >
+      <FieldGroup className="gap-7">
+        <Controller
+          control={control}
+          name="enquiry"
+          render={({ field, fieldState }) => (
+            <Field data-invalid={fieldState.invalid || undefined}>
+              <FieldLabel htmlFor="enquiry">How can we help?</FieldLabel>
+              <Select value={field.value} onValueChange={field.onChange}>
+                <SelectTrigger id="enquiry" aria-invalid={fieldState.invalid} onBlur={field.onBlur}>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent position="popper">
+                  {enquiryTypes.map((value) => (
+                    <SelectItem key={value} value={value}>
+                      <span
+                        aria-hidden
+                        className={cn(
+                          "size-2 rounded-full",
+                          value === "the-resilient-soul" ? "bg-soul" : value === "southbridge-consulting" ? "bg-south" : "bg-gold",
+                        )}
+                      />
+                      {enquiryLabels[value]}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <FieldDescription>{sectorOf(field.value)}</FieldDescription>
+            </Field>
           )}
+        />
+
+        <div className="grid gap-7 sm:grid-cols-2">
+          <TextField label="Full name" required error={errors.name?.message} {...register("name")} autoComplete="name" />
+          <TextField
+            label="Email address"
+            required
+            type="email"
+            error={errors.email?.message}
+            {...register("email")}
+            autoComplete="email"
+            inputMode="email"
+          />
+          <TextField
+            label="Telephone"
+            optional
+            type="tel"
+            error={errors.phone?.message}
+            {...register("phone")}
+            autoComplete="tel"
+            inputMode="tel"
+          />
+          <TextField label="Organisation" optional {...register("organisation")} autoComplete="organization" />
         </div>
 
-        {/* Honeypot */}
+        <Field data-invalid={!!errors.message || undefined}>
+          <div className="flex items-baseline justify-between gap-4">
+            <FieldLabel htmlFor="message">
+              Your message <span className="text-destructive" aria-hidden>*</span>
+            </FieldLabel>
+            <span
+              aria-live="polite"
+              className={cn("text-xs tabular-nums text-muted", messageLength > MESSAGE_MAX && "text-destructive")}
+            >
+              {messageLength.toLocaleString()} / {MESSAGE_MAX.toLocaleString()}
+            </span>
+          </div>
+          <Textarea
+            id="message"
+            rows={5}
+            placeholder="A few lines about what you’re looking for…"
+            aria-invalid={!!errors.message}
+            aria-describedby={errors.message ? "message-error" : "message-hint"}
+            {...register("message")}
+          />
+          {errors.message ? (
+            <FieldError id="message-error">{errors.message.message}</FieldError>
+          ) : (
+            <FieldDescription id="message-hint">
+              Please avoid sensitive personal or medical details here — we’ll arrange a private conversation.
+            </FieldDescription>
+          )}
+        </Field>
+
+        {/* Honeypot — hidden from people and assistive tech */}
         <div aria-hidden className="hidden">
           <label>
             Leave this field empty
-            <input type="text" name="company_website" tabIndex={-1} autoComplete="off" />
+            <input type="text" tabIndex={-1} autoComplete="off" {...register("company_website")} />
           </label>
         </div>
-      </div>
 
-      <p className="mt-6 text-sm text-muted">
-        Please avoid sharing sensitive personal or medical details here. We will arrange a private conversation. See
-        our{" "}
-        <a href="/privacy" className="underline underline-offset-4 hover:text-ink">
-          privacy notice
-        </a>
-        .
-      </p>
+        <Controller
+          control={control}
+          name="consent"
+          render={({ field, fieldState }) => (
+            <Field orientation="horizontal" data-invalid={fieldState.invalid || undefined} className="items-start">
+              <Checkbox
+                id="consent"
+                checked={field.value === true}
+                onCheckedChange={(v) => field.onChange(v === true)}
+                onBlur={field.onBlur}
+                aria-invalid={fieldState.invalid}
+                aria-describedby={fieldState.error ? "consent-error" : undefined}
+              />
+              <div className="flex flex-col gap-1.5">
+                <FieldLabel htmlFor="consent" className="block w-auto font-normal leading-relaxed text-muted">
+                  I agree to The Big Sek Group using these details to respond to my enquiry, as described in the{" "}
+                  <Link href="/privacy" className="font-semibold text-ink underline underline-offset-4">
+                    privacy notice
+                  </Link>
+                  .
+                </FieldLabel>
+                {fieldState.error && <FieldError id="consent-error">{fieldState.error.message}</FieldError>}
+              </div>
+            </Field>
+          )}
+        />
 
-      {status === "error" && (
-        <p role="alert" className="mt-4 text-sm text-red-700">
-          Something went wrong sending your enquiry. Please try again.
-        </p>
-      )}
-
-      <button
-        type="submit"
-        disabled={status === "sending"}
-        className="group mt-8 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-ink px-7 font-semibold text-ivory transition-colors hover:bg-ink-800 disabled:opacity-70 sm:w-auto"
-      >
-        {status === "sending" ? (
-          <>
-            <Loader2 aria-hidden className="size-4 animate-spin" /> Sending…
-          </>
-        ) : (
-          <>
-            Send enquiry
-            <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
-          </>
-        )}
-      </button>
+        <div className="flex flex-col-reverse items-start gap-4 border-t border-line pt-7 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm text-muted">We aim to respond promptly and in confidence.</p>
+          <Button type="submit" size="lg" disabled={isSubmitting} className="w-full sm:w-auto">
+            {isSubmitting ? (
+              <>
+                <Loader2 aria-hidden className="animate-spin" /> Sending…
+              </>
+            ) : (
+              <>
+                Send enquiry
+                <ArrowRight aria-hidden data-icon="arrow" />
+              </>
+            )}
+          </Button>
+        </div>
+      </FieldGroup>
     </form>
   );
 }
 
-function Field({
-  label,
-  name,
-  type = "text",
-  autoComplete,
-  error,
-  required,
-}: {
+type TextFieldProps = React.ComponentProps<"input"> & {
   label: string;
   name: string;
-  type?: string;
-  autoComplete?: string;
   error?: string;
   required?: boolean;
-}) {
+  optional?: boolean;
+};
+
+function TextField({ label, name, error, required, optional, ...props }: TextFieldProps) {
   return (
-    <div>
-      <label htmlFor={name} className="text-sm font-semibold">
-        {label} {required && <span className="text-red-700" aria-hidden>*</span>}
-      </label>
-      <input
+    <Field data-invalid={!!error || undefined}>
+      <FieldLabel htmlFor={name}>
+        {label}
+        {required && (
+          <span className="text-destructive" aria-hidden>
+            *
+          </span>
+        )}
+        {optional && <span className="font-normal text-muted">(optional)</span>}
+      </FieldLabel>
+      <Input
         id={name}
         name={name}
-        type={type}
-        autoComplete={autoComplete}
-        required={required}
         aria-invalid={!!error}
+        aria-required={required || undefined}
         aria-describedby={error ? `${name}-error` : undefined}
-        className={field}
+        {...props}
       />
-      {error && (
-        <p id={`${name}-error`} className="mt-2 text-sm text-red-700">
-          {error}
-        </p>
-      )}
-    </div>
+      {error && <FieldError id={`${name}-error`}>{error}</FieldError>}
+    </Field>
   );
 }

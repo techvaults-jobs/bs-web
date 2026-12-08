@@ -142,16 +142,45 @@ Semantic landmarks, a skip link, one H1 per page, logical heading order, AA cont
 ### Performance
 All pages are prerendered as static HTML. Images use `next/image` with responsive `sizes` and blur placeholders. Hero images use `preload` + `fetchPriority="high"` (`priority` is deprecated in Next 16). Source JPEGs are capped at 1600px. Fonts are self-hosted and **pinned to the weights in use**: pinning Newsreader to 400 cut font payload from 144KB to 71KB. No animation library (CSS plus IntersectionObserver). Also shipped: `sitemap.xml`, `robots.txt`, and Organization JSON-LD listing both divisions.
 
-**Lighthouse (mobile, throttled), local production build:**
+**Lighthouse (mobile, throttled), local production build, after the component and motion system:**
 
 | Page | Perf | A11y | Best practices | SEO | LCP | CLS |
 |---|---|---|---|---|---|---|
-| Home | 94 | 100 | 100 | 100 | 3.0s | 0 |
+| Home | 91 | 100 | 100 | 100 | 3.5s | 0 |
 | About | 96 | 100 | 100 | 100 | 2.8s | 0 |
-| The Resilient Soul | 96 | 100 | 100 | 100 | 2.8s | 0 |
-| Contact | 98 | 100 | 100 | 100 | 2.4s | 0 |
+| The Resilient Soul | 92 | 100 | 100 | 100 | 3.4s | 0 |
+| Contact | 90 | 100 | 100 | 100 | 3.4s | 0 |
+| Privacy | 98 | 100 | 100 | 100 | 2.5s | 0 |
+
+The interactive layer (Radix, Lenis, form library) costs about 3–5 performance points versus the static first build. That trade was accepted for accessible components and richer motion. Toasts load only on Contact.
 
 ---
+
+### Component system: shadcn/ui on Radix, restyled to the brand
+Every interactive primitive comes from **shadcn/ui** (Radix base) and is restyled with the client's tokens. This is the standard for future Techvaults builds.
+- **Token mapping:** shadcn's semantic variables (`--primary`, `--ring`, `--input`, `--border`…) point at the client palette in `globals.css`, so primitives inherit the brand without per-component overrides.
+- **Buttons** (`ui/button.tsx`): pill shape; variants `default · outline · light · ghost · gold · link`; sizes `sm 40 · default 48 · lg 56 · icon 44`; arrow icons nudge on hover; a 4px gold focus ring.
+- **Fields** (`ui/input.tsx` exports the shared `fieldStyles`): 52px height, 12px radius, white surface, a hover border, an ink border with a gold glow on focus, a red border and tint when invalid. Input, Textarea and SelectTrigger share this one definition.
+- **Forms:** react-hook-form with a zod schema shared by the client and the API route (`lib/enquiry.ts`). Fields validate on blur, errors appear inline (`aria-invalid` + `aria-describedby`), focus moves to the first error, there is a character counter and a required consent checkbox, and success shows both an inline panel and a toast.
+- **Navigation:** Radix NavigationMenu (desktop, keyboard-navigable) and Sheet (mobile, focus-trapped, closes on Escape or on link tap).
+- **Disclosure:** Radix Accordion with animated height and a plus icon that rotates into a close icon.
+- **Class merging:** `lib/utils.ts` configures `cn` with the custom type scale. Without this, `text-h2` is treated as a colour and silently dropped next to `text-ink`.
+
+### Motion system
+| Effect | Where | How |
+|---|---|---|
+| Hero entrance (masked line rise, staggered fades, image settle) | Every hero | CSS keyframes on load. The LCP image is only transformed, never hidden |
+| Word-by-word heading reveal | Section titles, quotes, statements | `SplitText` + IntersectionObserver |
+| Staggered reveals | Card grids, lists, steps, values | `Stagger` passes `--i` to each child; no wrapper elements |
+| Image wipe | Feature images | `Reveal variant="wipe"` (clip-path) |
+| Parallax | Hero and feature images | CSS scroll-driven animation (`animation-timeline: view()`) |
+| Progress line | "How we work" | CSS view timeline on the steps grid |
+| Values marquee | Home | CSS loop; pauses on hover; edges faded with a mask |
+| Hide-on-scroll header, link underline draw | Global | CSS transitions |
+| Page cross-fade + card → hero photo morph | Navigation | React `<ViewTransition>` (native View Transitions API) |
+| Smooth wheel scrolling | Global | Lenis; disabled for reduced motion; stops while the menu is open |
+
+**Rules:** content is never hidden without JS, and `prefers-reduced-motion` turns everything off. The LCP element is never faded or delayed. Use transforms, opacity and clip-path only, so no layout shift is possible (CLS stays 0). Prefer CSS over JS animation libraries: replacing Motion with CSS scroll-driven animations removed a dependency at no visual cost.
 
 ## 4. Theme and inspiration shortlist
 

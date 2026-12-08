@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { CtaBand, PageHero } from "@/components/sections";
-import { Eyebrow, SectionHeading } from "@/components/ui";
-import { Reveal } from "@/components/reveal";
+import { Eyebrow, SectionHeading } from "@/components/kit";
+import { Parallax, Reveal, SplitText, Stagger } from "@/components/motion";
 import { mission, site, values, vision } from "@/lib/site";
 import { GroupStructure } from "@/components/group-structure";
 import togetherImage from "../../../public/images/group-together.jpg";
@@ -29,20 +29,21 @@ export default function AboutPage() {
       {/* Overview */}
       <section className="container-page pb-20 md:pb-28">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <Reveal className="lg:col-span-5">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem]">
+          <div className="lg:col-span-5">
+            <Parallax offset={40} className="aspect-[4/5] rounded-[2rem]">
               <Image
                 src={togetherImage}
                 alt="Colleagues joining hands in a show of unity"
                 fill
+                preload
                 placeholder="blur"
                 sizes="(min-width: 1024px) 32rem, 100vw"
                 className="object-cover"
               />
-            </div>
-          </Reveal>
-          <Reveal delay={0.1} className="flex flex-col justify-center lg:col-span-7">
-            <div className="space-y-6 text-lead text-muted">
+            </Parallax>
+          </div>
+          <div className="flex flex-col justify-center lg:col-span-7">
+            <Stagger className="space-y-6 text-lead text-muted">
               <p>
                 Founded and owned by <span className="text-ink">{site.founder}</span>, the Group brings together
                 specialised businesses with a shared commitment to excellence, innovation, human development and
@@ -56,8 +57,8 @@ export default function AboutPage() {
                 Our approach combines human-centred solutions with strategic thinking, professional service delivery and
                 a commitment to creating meaningful impact.
               </p>
-            </div>
-          </Reveal>
+            </Stagger>
+          </div>
         </div>
       </section>
 
@@ -72,7 +73,7 @@ export default function AboutPage() {
               lead="The Big Sek Group provides the shared corporate umbrella, while each business retains its own market focus."
             />
           </div>
-          <Reveal>
+          <Reveal variant="scale">
             <GroupStructure />
           </Reveal>
         </div>
@@ -81,7 +82,7 @@ export default function AboutPage() {
       {/* Founder */}
       <section id="founder" className="section-y bg-sand">
         <div className="container-page grid gap-12 lg:grid-cols-12 lg:gap-20">
-          <Reveal className="lg:col-span-5">
+          <Reveal variant="wipe" className="lg:col-span-5">
             {site.founderPortrait ? (
               <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-sand">
                 <Image
@@ -101,7 +102,7 @@ export default function AboutPage() {
               />
               <p className="eyebrow relative text-gold">Founder &amp; Owner</p>
               <div className="relative">
-                <p aria-hidden className="font-serif text-[7rem] italic leading-none text-gold/80 md:text-[9rem]">
+                <p aria-hidden className="animate-[float_9s_ease-in-out_infinite] font-serif text-[7rem] italic leading-none text-gold/80 md:text-[9rem]">
                   BSM
                 </p>
                 <p className="mt-6 font-serif text-[1.75rem] leading-tight">{site.founder}</p>
@@ -109,10 +110,12 @@ export default function AboutPage() {
             </div>
             )}
           </Reveal>
-          <Reveal delay={0.1} className="flex flex-col justify-center lg:col-span-7">
+          <div className="flex flex-col justify-center lg:col-span-7">
             <SectionHeading eyebrow="Our founder" title={site.founder} />
-            <p className="mt-2 font-medium text-gold-ink">Founder and Owner, The Big Sek Group</p>
-            <div className="mt-8 space-y-6 text-muted">
+            <Reveal delay={0.2}>
+              <p className="mt-2 font-medium text-gold-ink">Founder and Owner, The Big Sek Group</p>
+            </Reveal>
+            <Stagger className="mt-8 space-y-6 text-muted">
               <p>
                 {site.founder} is an entrepreneur and business leader with interests spanning behavioural health,
                 psychological wellness, executive consulting and strategic business development.
@@ -126,8 +129,8 @@ export default function AboutPage() {
                 Her vision is to build a diversified business group with a strong international presence, recognised for
                 professionalism, integrity, innovation and quality service delivery.
               </p>
-            </div>
-          </Reveal>
+            </Stagger>
+          </div>
         </div>
       </section>
 
@@ -135,19 +138,20 @@ export default function AboutPage() {
       <section className="section-y">
         <div className="container-page">
           <SectionHeading eyebrow="Direction" title="A clear purpose across both divisions." />
-          <div className="mt-14 grid gap-6 md:grid-cols-2 lg:mt-20">
+          <Stagger className="mt-14 grid gap-6 md:grid-cols-2 lg:mt-20">
             {[
               { label: "Our vision", body: vision },
               { label: "Our mission", body: mission },
-            ].map((item, i) => (
-              <Reveal key={item.label} delay={i * 0.1}>
-                <div className="h-full rounded-3xl border border-line bg-white p-8 md:p-12">
-                  <Eyebrow>{item.label}</Eyebrow>
-                  <p className="mt-6 font-serif text-[1.5rem] leading-snug text-ink md:text-[1.75rem]">{item.body}</p>
-                </div>
-              </Reveal>
+            ].map((item) => (
+              <div
+                key={item.label}
+                className="h-full rounded-3xl border border-line bg-white p-8 transition-[transform,box-shadow] duration-700 ease-out-soft hover:-translate-y-1 hover:shadow-[0_30px_60px_-35px_rgba(24,31,48,0.4)] md:p-12"
+              >
+                <Eyebrow>{item.label}</Eyebrow>
+                <p className="mt-6 font-serif text-[1.5rem] leading-snug text-ink md:text-[1.75rem]">{item.body}</p>
+              </div>
             ))}
-          </div>
+          </Stagger>
         </div>
       </section>
 
@@ -164,28 +168,31 @@ export default function AboutPage() {
               />
             </div>
           </div>
-          <ol className="divide-y divide-ivory/10 border-y border-ivory/10 lg:col-span-8">
+          <Stagger as="ol" className="divide-y divide-ivory/10 border-y border-ivory/10 lg:col-span-8">
             {values.map((v, i) => (
-              <li key={v.title} className="grid gap-2 py-7 sm:grid-cols-12 sm:items-baseline sm:gap-6 md:py-9">
+              <li
+                key={v.title}
+                className="group grid gap-2 py-7 transition-[padding] duration-500 ease-out-soft hover:pl-3 sm:grid-cols-12 sm:items-baseline sm:gap-6 md:py-9"
+              >
                 <span className="font-serif text-lg italic text-gold sm:col-span-1">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="text-h3 text-ivory sm:col-span-5">{v.title}</h3>
-                <p className="text-ivory/70 sm:col-span-6">{v.body}</p>
+                <p className="text-ivory/70 transition-colors duration-500 group-hover:text-ivory sm:col-span-6">{v.body}</p>
               </li>
             ))}
-          </ol>
+          </Stagger>
         </div>
       </section>
 
       {/* Commitment */}
       <section className="section-y">
         <div className="container-page max-w-4xl! text-center">
-          <Reveal>
+          <Reveal variant="fade">
             <Eyebrow className="mb-8 justify-center">Our commitment</Eyebrow>
-            <p className="font-serif text-h2 leading-[1.2]! text-ink">
-              We aim to build lasting relationships, create opportunities, provide meaningful solutions and establish a
-              legacy of excellence.
-            </p>
           </Reveal>
+          <SplitText as="p" className="font-serif text-h2 leading-[1.2]! text-ink">
+            We aim to build lasting relationships, create opportunities, provide meaningful solutions and establish a
+            legacy of excellence.
+          </SplitText>
         </div>
       </section>
 

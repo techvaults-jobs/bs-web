@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import clsx from "clsx";
 import { Download } from "lucide-react";
-import { Eyebrow } from "@/components/ui";
+import { Eyebrow } from "@/components/kit";
 
 export const metadata: Metadata = {
   title: "Brand Assets",

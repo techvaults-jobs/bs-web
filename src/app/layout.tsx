@@ -1,9 +1,12 @@
 import type { Metadata, Viewport } from "next";
+import { ViewTransition } from "react";
 import { Manrope, Newsreader } from "next/font/google";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+import { SmoothScroll } from "@/components/motion";
 import { divisions, site, siteUrl } from "@/lib/site";
 import "./globals.css";
+import { cn } from "@/lib/utils";
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -59,7 +62,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en-GB"
-      className={`${manrope.variable} ${newsreader.variable} antialiased`}
+      className={cn("antialiased", manrope.variable, newsreader.variable)}
       suppressHydrationWarning
     >
       <head>
@@ -67,11 +70,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="flex min-h-dvh flex-col">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-        <Header />
-        <main id="main" className="flex-1">
-          {children}
-        </main>
-        <Footer />
+        <SmoothScroll>
+          <Header />
+          <ViewTransition>
+            <main id="main" className="flex-1">
+              {children}
+            </main>
+          </ViewTransition>
+          <Footer />
+        </SmoothScroll>
       </body>
     </html>
   );

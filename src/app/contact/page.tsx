@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { LifeBuoy, Lock, Mail, Phone } from "lucide-react";
 import { PageHero } from "@/components/sections";
 import { ContactForm } from "@/components/contact-form";
-import { Reveal } from "@/components/reveal";
+import { Toaster } from "@/components/ui/sonner";
+import { Reveal, Stagger } from "@/components/motion";
 import { divisions, site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -34,7 +35,7 @@ export default function ContactPage() {
             <ContactForm />
           </Reveal>
 
-          <Reveal delay={0.1} className="space-y-6 lg:col-span-5">
+          <Stagger className="space-y-6 lg:col-span-5">
             <div className="rounded-3xl bg-ink p-8 text-ivory md:p-10">
               <h2 className="eyebrow font-sans text-gold">Direct contact</h2>
               <ul className="mt-6 space-y-6">
@@ -86,9 +87,10 @@ export default function ContactPage() {
                 contact your local emergency services.
               </p>
             </div>
-          </Reveal>
+          </Stagger>
         </div>
       </section>
+      <Toaster />
     </>
   );
 }
