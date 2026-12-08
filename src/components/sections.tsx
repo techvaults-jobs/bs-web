@@ -307,7 +307,7 @@ export function PageHero({
             {eyebrow}
           </Eyebrow>
         </div>
-        <h1 className="draw-in max-w-4xl animate-rise text-h1 text-white [animation-delay:80ms]">
+        <h1 className="draw-in max-w-4xl text-h1 text-white">
           {title}
           {accent && (
             <>

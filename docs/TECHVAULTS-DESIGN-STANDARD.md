@@ -5,6 +5,31 @@
 
 ---
 
+## Current implementation: client-selected template (Lycka "Trendy" Home 02)
+
+The client asked for the site to follow [Lycka Trendy, Home 02](https://lycka.bold-themes.com/trendy/home/home-02/) (Bold Themes, ThemeForest), adapted to their brand. **This supersedes Direction B** (section 6) for typography, layout and components. The standards in section 3 (accessibility, motion rules, performance, no invented facts) still apply.
+
+**How the template was studied:** it was rendered in Chrome at 1440px and 390px; fonts, sizes, colours and button metrics were read from computed styles; the Remix Icon glyphs were identified by matching renders against the template.
+
+| Template | Our implementation |
+|---|---|
+| Castoro 400 headings (hero 85px, section 56px), one italic accent word with an orange brush underline | Castoro 400, same scale; accent word italic with a **gold** brush underline that draws in on reveal (`Underline`) |
+| Plus Jakarta Sans 16/28 body | Same |
+| Remix Icon (`ri-service-line`, `ri-sun-line`, `ri-calendar-line`, `ri-login-circle-line` "Read More" arrow) | Identical icons via `@remixicon/react` |
+| Charcoal #2B2C2E · teal #005F59 · orange #FF9245 · grey #F1F1F1 | Brand mapping: navy #181F30 · teal #285758 (deepened brand teal) · gold #B99760 · sand #F2EEE7. All text pairs AA |
+| Pill buttons, 14px, about 53px tall, circled arrow | `Button` variants `default` (teal), `gold`, `light`, `ghost`, `outline` |
+| Teal top bar; transparent header over the hero; white sticky header after scroll | `Header`: top bar, transparent bar (`inert` once scrolled), solid bar slides in; one shared mobile Sheet |
+| Hero photo slider + three cards (Psychotherapy, Counselling, Book a Session) | `Hero`: crossfade slider with pause and slide controls; the three cards with **titles and icons only** (client request); **full-width quick-booking form** (name, phone, email, session type) posting to `/api/booking` |
+| Torn brush-stroke section edges (theme PNGs) | `TornEdge`: **original** SVG generated from a seeded PRNG (no theme assets) |
+| Services masonry · teal feature band · therapy process · grey feature · photo "Get Matched" form · testimonials · newsletter · teal footer | `ServicesShowcase` · `DivisionFeature` (teal, Resilient Soul) · `ProcessSection` · `DivisionFeature` (sand, Southbridge) · `CtaBand` with glass `ContactForm` · `ValuesCarousel` (values, since **no testimonials exist yet**) · `LeadershipSection` · `Footer` |
+| Line-art illustrations (theme artwork) | Photos of Nigerian people in circular frames with an original hand-drawn `Scribble` |
+
+**Licensing:** the template's layout and visual language were recreated in our own Next.js code. No theme code, illustrations, images, brush PNGs or copy were copied. Fonts (OFL) and Remix Icon (Apache 2.0) are open-licence. If the client wants the actual WordPress theme, it must be purchased on ThemeForest.
+
+**Imagery:** Nigerian subjects (Lagos, Jos, Enugu) from Unsplash under the free licence; Unsplash+ (paid) images were excluded. See `docs/image-credits.md`.
+
+**Measured (Lighthouse mobile, throttled, local build):** accessibility, best practices and SEO all 100; performance 87–92; CLS 0; LCP 3.3–3.9s, dominated by the full-bleed photo hero and the web-font headline under simulated slow 4G. Animating the LCP headline was removed: the first hero headline paints immediately and later slides animate. Switching Castoro to `display: optional` gained only about 3 points on one page and risked visitors never seeing the brand font, so `swap` was kept.
+
 ## 0. Research scope: what was inspected and what was not
 
 | Source | How it was inspected | Limits |
@@ -71,7 +96,7 @@ The five client sites were audited from source, not from rendered screenshots. F
 
 ### Typography
 - **Families:** at most 2, a display face and a text face, chosen by industry and personality. Load them with `next/font` (self-hosted, `display: swap`).
-- **Big Sek choice:** **Newsreader** (display; variable, optical sizes, a true italic for emphasis) with **Manrope** (text and UI; humanist geometric sans, highly legible at small sizes).
+- **Big Sek choice (current):** **Castoro** (display) with **Plus Jakarta Sans** (text), per the client-selected template. The original choice of Newsreader + Manrope was superseded.
 - **Fluid scale** (clamp, 360 → 1440px):
 
 | Token | Size (mobile → desktop) | Line height | Use |
@@ -211,7 +236,7 @@ Note: theme licences and code quality were not reviewed. We extracted patterns, 
 - [ ] Office location(s) and whether either division operates internationally today
 - [ ] Credentials or licensing for The Resilient Soul's clinicians (important for trust and for regulatory wording)
 - [ ] Whether Southbridge's "proposed" services are now live
-- [ ] Testimonials, case studies or partner logos (none are invented)
+- [ ] Testimonials, case studies or partner logos (none are invented; the template's testimonial slot shows core values until real reviews arrive)
 - [ ] An enquiry inbox (set `RESEND_API_KEY` + `ENQUIRY_TO_EMAIL`, or `ENQUIRY_WEBHOOK_URL`)
 - [ ] Legal review of the privacy notice for the client's jurisdiction
 - [ ] Local emergency or crisis-line numbers to add to the safety note (a privacy notice and a generic safety note are already in place)

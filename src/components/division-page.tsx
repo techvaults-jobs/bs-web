@@ -42,7 +42,7 @@ export function DivisionPage({ division }: { division: Division }) {
                 Division {division.index} · {division.sector}
               </Eyebrow>
             </div>
-            <h1 className="draw-in animate-rise text-display text-white [animation-delay:80ms]">
+            <h1 className="draw-in text-display text-white">
               {nameStart} <Underline>{nameAccent}</Underline>
             </h1>
             <p className="mt-8 max-w-xl animate-fade text-[1.0625rem] leading-[1.8] text-white/85 [animation-delay:280ms]">

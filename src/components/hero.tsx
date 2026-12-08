@@ -38,6 +38,12 @@ export function Hero() {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
+  // The first headline paints immediately (it is the LCP element); later slides animate in
+  const [rotated, setRotated] = useState(false);
+  const show = (i: number) => {
+    setRotated(true);
+    setIndex(i);
+  };
   // Load later slides only after the first has painted (keeps LCP lean)
   const [loadRest, setLoadRest] = useState(false);
   useEffect(() => {
@@ -48,7 +54,7 @@ export function Hero() {
   useEffect(() => {
     if (paused || hovered || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (!loadRest) return;
-    const t = setTimeout(() => setIndex((i) => (i + 1) % heroSlides.length), SLIDE_MS);
+    const t = setTimeout(() => show((index + 1) % heroSlides.length), SLIDE_MS);
     return () => clearTimeout(t);
   }, [index, paused, hovered, loadRest]);
 
@@ -98,14 +104,14 @@ export function Hero() {
       >
         {/* Per-slide headline — keyed so the entrance replays on each slide */}
         <div key={index} aria-live="polite" className="max-w-4xl">
-          <div className="animate-fade">
+          <div className={cn(rotated && "animate-fade")}>
             <Eyebrow dark className="mb-5">
               {slide.eyebrow}
             </Eyebrow>
           </div>
           <h1 className="draw-in text-display text-white">
-            <span className="block animate-rise [animation-delay:80ms]">{slide.title}</span>
-            <span className="block animate-rise [animation-delay:220ms]">
+            <span className={cn("block", rotated && "animate-rise [animation-delay:80ms]")}>{slide.title}</span>
+            <span className={cn("block", rotated && "animate-rise [animation-delay:220ms]")}>
               <Underline>{slide.accent}</Underline>
             </span>
           </h1>
@@ -143,7 +149,7 @@ export function Hero() {
             <button
               key={s.image}
               type="button"
-              onClick={() => setIndex(i)}
+              onClick={() => show(i)}
               aria-label={`Show slide ${i + 1} of ${heroSlides.length}`}
               aria-current={i === index}
               className="group grid h-8 place-items-center"
