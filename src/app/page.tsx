@@ -13,7 +13,7 @@ export default function Home() {
       <section className="container-page pb-16 pt-10 md:pb-24 md:pt-16 lg:pt-20">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
-            <Eyebrow className="mb-7">The Big Sek Group</Eyebrow>
+            <Eyebrow className="mb-7">Behavioural health · Strategic advisory</Eyebrow>
             <h1 className="text-display text-ink">
               Building people.
               <br />

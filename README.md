@@ -37,7 +37,7 @@ Railway detects Next.js and runs `npm run build` then `npm start`. `next start` 
 
 ## Brand
 
-The "Rise" logo system (group + both divisions, SVG and PNG, standard and reverse) is in `public/brand/` and previewed at `/brand` (not indexed). The `Mark` component in `src/components/logo.tsx` renders the symbol inline. The rejected concepts are in `docs/brand/logo-concepts.png`.
+The client's BS monogram logo, redrawn as outlined vector artwork (Bodoni Moda) from the supplied original (`docs/brand/client-original-logo.jpg`), is in `public/brand/`: primary stacked logo (standard, reverse, gold), horizontal lockup for headers, and monogram. Each comes as SVG and PNG. Preview and downloads are at `/brand` (not indexed). `Logo` and `LogoStacked` in `src/components/logo.tsx` render them. The earlier "Rise" concept is archived in `docs/brand/rise-concept/`.
 
 To add the founder's portrait, import it in `src/lib/site.ts` and set `founderPortrait`.
 

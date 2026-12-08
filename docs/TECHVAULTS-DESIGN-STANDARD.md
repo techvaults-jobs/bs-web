@@ -176,7 +176,7 @@ Note: theme licences and code quality were not reviewed. We extracted patterns, 
 - **Brand assets in the deck:** navy `#181F30`, lavender `#A98EC1`, gold `#B99760`, ivory `#FAF8F4`, teal `#4C7B7C`, lilac `#E6E1E9`, grey `#70707A`; Aptos typeface.
 
 ### Missing information (needed from the client)
-- [ ] Approval of the proposed "Rise" logo (or a supplied official logo)
+- [ ] Client sign-off on the redrawn logo (and a vector original from their designer, if one exists)
 - [ ] Founder portrait (a styled monogram panel is in use; no stock photo stands in for her)
 - [ ] Official email, telephone, social handles, domain
 - [ ] Office location(s) and whether either division operates internationally today
@@ -204,13 +204,17 @@ Note: theme licences and code quality were not reviewed. We extracted patterns, 
 
 ---
 
-## 6b. Logo system: "Rise"
+## 6b. Logo: the client's BS monogram
 
-- **Idea:** the individual (circle) rising from the bridge (two arches). It condenses "Building people. Strengthening businesses." and the Group's philosophy that strong individuals build strong organisations.
-- **System:** one geometry, recoloured per brand. Group: gold person, ink arches. The Resilient Soul: lavender person (the individual leads). Southbridge: teal arches (the bridge leads).
-- **Construction:** 64-unit grid; circle r 6.5; arches r 22.75 and 11.75, stroke 4.5. Wordmark set in Newsreader with a tracked Manrope descriptor, outlined to paths in the exported files.
-- **Files:** `public/brand/*` (SVG and PNG, standard and reverse), preview at `/brand`. Concepts A (Seal) and C (Keystone) are kept in `docs/brand/logo-concepts.png`.
-- **Status:** a working identity designed by Techvaults. Client approval is pending; a specialist designer can refine the drawing without changing the system.
+- **Source:** the client supplied their logo, a high-contrast Didone "B" and "S" with the S dropped and overlapping, and "THE BIG SEK GROUP" running through a band cut out of both letters. The original is in `docs/brand/client-original-logo.jpg`.
+- **Redraw:** rebuilt as outlined vector artwork from **Bodoni Moda**, the closest open-licence match (monogram at display size, weight 500; tagline at text size, weight 400). It was matched against the original by measurement, and the band cut-out is reproduced with an SVG mask. The original's soft drop shadow was left out so the logo stays crisp at every size and in print.
+- **Variants:**
+  - Primary stacked logo (standard, reverse, gold), used in the footer and social image.
+  - **Horizontal lockup** (monogram plus one-line wordmark), used in the header. In a 48px header the stacked logo's tagline would be about 5px tall, so the header needs its own version.
+  - **Monogram**, used for the favicon and app icon.
+- **Colour:** monochrome (Ink on light, Ivory on dark), with a gold accent version. The site palette is unchanged.
+- **Divisions:** the client has no sub-brand logos, so the divisions are identified by their tone colours (lavender and teal) rather than invented marks.
+- **Archive:** Techvaults' earlier "Rise" concept is kept in `docs/brand/rise-concept/` for reference only.
 
 ## 7. Sitemap
 

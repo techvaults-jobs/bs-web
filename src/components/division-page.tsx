@@ -7,7 +7,6 @@ import { divisions, type Division } from "@/lib/site";
 import { Button, Eyebrow, SectionHeading, tones } from "./ui";
 import { ProcessSection } from "./sections";
 import { Reveal } from "./reveal";
-import { Mark } from "./logo";
 
 export function DivisionPage({ division }: { division: Division }) {
   const t = tones[division.tone];
@@ -20,7 +19,6 @@ export function DivisionPage({ division }: { division: Division }) {
       <section className="container-page pb-16 pt-10 md:pb-24 md:pt-16 lg:pt-20">
         <div className="grid items-end gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-6">
-            <Mark tone={division.tone} className="mb-8 size-12 md:size-14" />
             <Eyebrow tone={division.tone} className="mb-7">
               Division {division.index} · {division.sector}
             </Eyebrow>

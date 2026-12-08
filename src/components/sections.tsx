@@ -5,7 +5,6 @@ import { ArrowUpRight } from "lucide-react";
 import { approach, divisions, type Division } from "@/lib/site";
 import { Button, Eyebrow, SectionHeading, tones } from "./ui";
 import { Reveal } from "./reveal";
-import { Mark } from "./logo";
 
 /** Large division card — the signature component of the group site. */
 export function DivisionCard({ division, priority = false }: { division: Division; priority?: boolean }) {
@@ -25,8 +24,8 @@ export function DivisionCard({ division, priority = false }: { division: Divisio
           sizes="(min-width: 1024px) 40rem, 100vw"
           className="object-cover transition-transform duration-[1200ms] ease-out-soft group-hover:scale-[1.04]"
         />
-        <span className="absolute left-5 top-5 flex items-center gap-2 rounded-full bg-white/95 py-1.5 pl-2 pr-3.5 text-xs font-semibold text-ink backdrop-blur">
-          <Mark tone={division.tone} className="size-5" />
+        <span className="absolute left-5 top-5 flex items-center gap-2 rounded-full bg-white/95 px-3.5 py-1.5 text-xs font-semibold text-ink backdrop-blur">
+          <span aria-hidden className={clsx("size-2 rounded-full", t.solid)} />
           Division {division.index}
         </span>
       </div>

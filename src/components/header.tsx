@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Menu, X, ArrowRight } from "lucide-react";
 import clsx from "clsx";
-import { Logo, Mark } from "./logo";
+import { Logo } from "./logo";
 import { divisions, nav } from "@/lib/site";
 import { tones } from "./ui";
 
@@ -124,7 +124,7 @@ export function Header() {
                           )}
                         >
                           <span className="flex items-center gap-2.5">
-                            <Mark tone={d.tone} className="size-6" />
+                            <span aria-hidden className={clsx("size-2 rounded-full", tones[d.tone].solid)} />
                             <span className={clsx("eyebrow", tones[d.tone].ink)}>Division {d.index}</span>
                           </span>
                           <span className="mt-2 block font-serif text-[1.375rem] leading-tight text-ink">
@@ -195,7 +195,7 @@ export function Header() {
             {divisions.map((d) => (
               <li key={d.slug}>
                 <Link href={`/${d.slug}`} className="flex min-h-16 items-center gap-4 py-3">
-                  <Mark tone={d.tone} className="size-8" />
+                  <span aria-hidden className={clsx("size-2.5 shrink-0 rounded-full", tones[d.tone].solid)} />
                   <span className="flex flex-col">
                     <span className="font-serif text-[1.75rem] leading-tight">{d.name}</span>
                     <span className={clsx("text-sm", tones[d.tone].ink)}>{d.sector}</span>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import clsx from "clsx";
 import { Download } from "lucide-react";
-import { Mark } from "@/components/logo";
 import { Eyebrow } from "@/components/ui";
 
 export const metadata: Metadata = {
@@ -9,11 +9,33 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-const marks = [
-  { key: "group", tone: "group", name: "The Big Sek", sub: "Group", subClass: "text-gold-ink", subDark: "text-gold" },
-  { key: "resilient-soul", tone: "soul", name: "The Resilient Soul", sub: "Behavioural Health & Wellness", subClass: "text-soul-ink", subDark: "text-soul" },
-  { key: "southbridge", tone: "south", name: "Southbridge", sub: "Consulting", subClass: "text-south-ink", subDark: "text-south-light" },
-] as const;
+const logos = [
+  {
+    title: "Primary logo",
+    note: "The full monogram lockup as supplied. Use wherever there is room — print, presentations, social profiles.",
+    variants: [
+      { file: "bsg-logo", bg: "bg-ivory", w: 480, h: 357 },
+      { file: "bsg-logo-reverse", bg: "bg-ink", w: 480, h: 357 },
+      { file: "bsg-logo-gold", bg: "bg-ink", w: 480, h: 357 },
+    ],
+  },
+  {
+    title: "Horizontal lockup",
+    note: "For headers, email signatures and other narrow spaces where the primary logo’s tagline would be too small to read.",
+    variants: [
+      { file: "bsg-logo-horizontal", bg: "bg-ivory", w: 640, h: 110 },
+      { file: "bsg-logo-horizontal-reverse", bg: "bg-ink", w: 640, h: 110 },
+    ],
+  },
+  {
+    title: "Monogram",
+    note: "For favicons, app icons, social avatars and watermarks.",
+    variants: [
+      { file: "bsg-monogram", bg: "bg-ivory", w: 256, h: 256 },
+      { file: "bsg-monogram-reverse", bg: "bg-ink", w: 256, h: 256 },
+    ],
+  },
+];
 
 const palette = [
   { name: "Ink", hex: "#181F30", use: "Primary text, dark sections", cls: "bg-ink" },
@@ -25,30 +47,21 @@ const palette = [
   { name: "Teal", hex: "#4C7B7C", use: "Southbridge Consulting", cls: "bg-south" },
 ];
 
-function Files({ base }: { base: string }) {
-  const files = [
-    ["Logo", `${base}-logo`],
-    ["Logo (reverse)", `${base}-logo-reverse`],
-    ["Symbol", `${base}-symbol`],
-    ["Symbol (reverse)", `${base}-symbol-reverse`],
-  ];
+function DownloadLinks({ file }: { file: string }) {
   return (
-    <ul className="mt-5 flex flex-wrap gap-2">
-      {files.flatMap(([label, f]) =>
-        ["svg", "png"].map((ext) => (
-          <li key={f + ext}>
-            <a
-              href={`/brand/${f}.${ext}`}
-              download
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-line px-3.5 text-sm text-ink transition-colors hover:border-ink"
-            >
-              <Download aria-hidden className="size-3.5" />
-              {label} · {ext.toUpperCase()}
-            </a>
-          </li>
-        )),
-      )}
-    </ul>
+    <div className="flex gap-2">
+      {["svg", "png"].map((ext) => (
+        <a
+          key={ext}
+          href={`/brand/${file}.${ext}`}
+          download
+          className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-line bg-white px-3.5 text-sm text-ink transition-colors hover:border-ink"
+        >
+          <Download aria-hidden className="size-3.5" />
+          {ext.toUpperCase()}
+        </a>
+      ))}
+    </div>
   );
 }
 
@@ -56,33 +69,41 @@ export default function BrandPage() {
   return (
     <div className="container-page section-y">
       <Eyebrow className="mb-6">Brand assets</Eyebrow>
-      <h1 className="max-w-4xl text-h1">The Rise mark.</h1>
+      <h1 className="max-w-4xl text-h1">The Big Sek Group identity.</h1>
       <p className="mt-6 max-w-2xl text-lead text-muted">
-        The individual, rising from the bridge. One symbol expresses the Group’s purpose — building people and
-        strengthening businesses — and adapts to each division through colour.
+        The BS monogram, redrawn as precise vector artwork from the client’s original logo, with the variants needed for
+        web, print and social use.
       </p>
 
-      <div className="mt-16 space-y-6">
-        {marks.map((m) => (
-          <section key={m.key} className="overflow-hidden rounded-3xl border border-line bg-white">
-            <div className="grid md:grid-cols-2">
-              <div className="flex items-center gap-4 p-10 md:p-14">
-                <Mark tone={m.tone} className="size-14" />
-                <span className="flex flex-col leading-none">
-                  <span className="font-serif text-[2rem] tracking-tight">{m.name}</span>
-                  <span className={clsx("eyebrow mt-2 tracking-[0.3em]!", m.subClass)}>{m.sub}</span>
-                </span>
-              </div>
-              <div className="flex items-center gap-4 bg-ink p-10 md:p-14">
-                <Mark tone={m.tone} dark className="size-14" />
-                <span className="flex flex-col leading-none">
-                  <span className="font-serif text-[2rem] tracking-tight text-ivory">{m.name}</span>
-                  <span className={clsx("eyebrow mt-2 tracking-[0.3em]!", m.subDark)}>{m.sub}</span>
-                </span>
-              </div>
-            </div>
-            <div className="border-t border-line px-8 py-6">
-              <Files base={m.key} />
+      <div className="mt-16 space-y-16">
+        {logos.map((group) => (
+          <section key={group.title}>
+            <h2 className="text-h3">{group.title}</h2>
+            <p className="mt-2 max-w-2xl text-muted">{group.note}</p>
+            <div
+              className={clsx(
+                "mt-8 grid gap-6",
+                group.variants.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2",
+              )}
+            >
+              {group.variants.map((v) => (
+                <figure key={v.file} className="overflow-hidden rounded-3xl border border-line">
+                  <div className={clsx("flex items-center justify-center p-10", v.w / v.h > 3 ? "aspect-[2/1]" : "aspect-[4/3]", v.bg)}>
+                    <Image
+                      src={`/brand/${v.file}.svg`}
+                      alt={`${group.title} — ${v.file.includes("reverse") ? "reverse" : v.file.includes("gold") ? "gold" : "standard"}`}
+                      width={v.w}
+                      height={v.h}
+                      unoptimized
+                      className="max-h-full w-auto max-w-full"
+                    />
+                  </div>
+                  <figcaption className="flex items-center justify-between gap-4 bg-white px-6 py-4">
+                    <span className="text-sm text-muted">{v.file}</span>
+                    <DownloadLinks file={v.file} />
+                  </figcaption>
+                </figure>
+              ))}
             </div>
           </section>
         ))}
@@ -90,6 +111,9 @@ export default function BrandPage() {
 
       <section className="mt-20">
         <h2 className="text-h2">Colour</h2>
+        <p className="mt-3 max-w-2xl text-muted">
+          The logo is monochrome: Ink on light backgrounds, Ivory on dark. Gold is reserved for the accent version.
+        </p>
         <ul className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-7">
           {palette.map((c) => (
             <li key={c.hex}>
@@ -102,26 +126,31 @@ export default function BrandPage() {
         </ul>
       </section>
 
-      <section className="mt-20 grid gap-6 md:grid-cols-2">
-        <div className="rounded-3xl border border-line bg-white p-10">
-          <p className="eyebrow text-muted">Display</p>
-          <p className="mt-4 font-serif text-[3.5rem] leading-none">Newsreader</p>
-          <p className="mt-4 font-serif text-xl italic text-gold-ink">Building people. Strengthening businesses.</p>
+      <section className="mt-20 grid gap-6 md:grid-cols-3">
+        <div className="rounded-3xl border border-line bg-white p-8">
+          <p className="eyebrow text-muted">Logo artwork</p>
+          <p className="mt-4 text-[1.75rem] leading-tight">Bodoni Moda</p>
+          <p className="mt-3 text-sm text-muted">Outlined in the logo files — no font installation needed.</p>
         </div>
-        <div className="rounded-3xl border border-line bg-white p-10">
+        <div className="rounded-3xl border border-line bg-white p-8">
+          <p className="eyebrow text-muted">Headings</p>
+          <p className="mt-4 font-serif text-[1.75rem] leading-tight">Newsreader</p>
+          <p className="mt-3 font-serif text-lg italic text-gold-ink">Building people. Strengthening businesses.</p>
+        </div>
+        <div className="rounded-3xl border border-line bg-white p-8">
           <p className="eyebrow text-muted">Text &amp; interface</p>
-          <p className="mt-4 text-[3.5rem] font-semibold leading-none tracking-tight">Manrope</p>
-          <p className="mt-4 text-xl text-muted">Clear, warm and highly legible at every size.</p>
+          <p className="mt-4 text-[1.75rem] font-semibold leading-tight tracking-tight">Manrope</p>
+          <p className="mt-3 text-sm text-muted">Clear, warm and highly legible at every size.</p>
         </div>
       </section>
 
       <section className="mt-20 rounded-3xl bg-sand p-10">
         <h2 className="text-h3">Usage</h2>
         <ul className="mt-6 grid gap-3 text-muted md:grid-cols-2">
-          <li>Keep clear space around the mark equal to the height of the circle.</li>
-          <li>Minimum size: 24px symbol on screen; 10mm in print.</li>
-          <li>Use the reverse versions on Ink or photography; never on mid-tones.</li>
-          <li>Do not recolour, rotate, outline or add effects to the mark.</li>
+          <li>Keep clear space around the logo equal to the height of the tagline lettering.</li>
+          <li>Minimum width: primary logo 160px (tagline legibility); horizontal lockup 180px; monogram 24px.</li>
+          <li>Use the reverse versions on Ink or dark photography; never on mid-tones.</li>
+          <li>Do not stretch, recolour outside the palette, rotate or add effects.</li>
         </ul>
       </section>
     </div>

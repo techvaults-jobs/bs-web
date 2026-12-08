@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Logo } from "./logo";
+import { LogoStacked } from "./logo";
 import { divisions, site } from "@/lib/site";
 
 async function Year() {
@@ -15,8 +15,8 @@ export function Footer() {
       <div className="container-page pb-10 pt-20 md:pt-24">
         <div className="grid gap-14 border-b border-ivory/10 pb-16 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
-            <Logo dark />
-            <p className="mt-8 max-w-md font-serif text-[1.625rem] leading-snug text-ivory/90">
+            <LogoStacked dark className="w-52 md:w-60" />
+            <p className="mt-10 max-w-md font-serif text-[1.625rem] leading-snug text-ivory/90">
               Building people. Strengthening businesses. Creating lasting impact.
             </p>
           </div>
