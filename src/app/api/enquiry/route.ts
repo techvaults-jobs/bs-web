@@ -1,45 +1,7 @@
-/**
- * Receives contact-form enquiries. Delivery channels (any or all):
- * - Email via Resend: set RESEND_API_KEY and ENQUIRY_TO_EMAIL
- *   (optional ENQUIRY_FROM_EMAIL, which must be on a domain verified in Resend).
- * - Webhook: set ENQUIRY_WEBHOOK_URL (Zapier, Make, Slack…) to receive JSON.
- * With neither configured, enquiries are written to the server log only.
- */
-
 import { enquiryLabels, enquirySchema } from "@/lib/enquiry";
+import { deliver } from "@/lib/deliver";
 
-type Delivered = { enquiry: keyof typeof enquiryLabels; name: string; email: string; phone: string; organisation: string; message: string; receivedAt: string };
-
-const escape = (s: string) =>
-  s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
-
-async function sendEmail(enquiry: Delivered) {
-  const label = enquiryLabels[enquiry.enquiry];
-  const rows = [
-    ["Division", label],
-    ["Name", enquiry.name],
-    ["Email", enquiry.email],
-    ["Telephone", enquiry.phone || "—"],
-    ["Organisation", enquiry.organisation || "—"],
-  ];
-  const html = `<div style="font-family:Arial,sans-serif;color:#181f30">
-    <h2 style="font-weight:normal">New website enquiry — ${escape(label)}</h2>
-    <table cellpadding="6">${rows.map(([k, v]) => `<tr><td style="color:#5b606c">${k}</td><td>${escape(v)}</td></tr>`).join("")}</table>
-    <p style="white-space:pre-wrap;border-top:1px solid #e4ded3;padding-top:12px">${escape(enquiry.message)}</p>
-  </div>`;
-  return fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      from: process.env.ENQUIRY_FROM_EMAIL ?? "The Big Sek Group <onboarding@resend.dev>",
-      to: process.env.ENQUIRY_TO_EMAIL!.split(",").map((s) => s.trim()),
-      reply_to: enquiry.email,
-      subject: `Website enquiry: ${label} — ${enquiry.name}`,
-      html,
-    }),
-  });
-}
-
+/** Contact-form enquiries. Delivery channels are configured in lib/deliver.ts. */
 export async function POST(request: Request) {
   let body: Record<string, unknown>;
   try {
@@ -53,32 +15,29 @@ export async function POST(request: Request) {
 
   const parsed = enquirySchema.safeParse(body);
   if (!parsed.success) {
-    return Response.json({ ok: false, error: "Invalid enquiry", issues: parsed.error.issues.map((i) => i.path.join(".")) }, { status: 422 });
-  }
-  const { enquiry: type, name, email, phone, organisation, message } = parsed.data;
-  const enquiry: Delivered = { enquiry: type, name, email, phone, organisation, message, receivedAt: new Date().toISOString() };
-
-  const deliveries: Promise<Response>[] = [];
-  if (process.env.RESEND_API_KEY && process.env.ENQUIRY_TO_EMAIL) deliveries.push(sendEmail(enquiry));
-  if (process.env.ENQUIRY_WEBHOOK_URL) {
-    deliveries.push(
-      fetch(process.env.ENQUIRY_WEBHOOK_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(enquiry),
-      }),
+    return Response.json(
+      { ok: false, error: "Invalid enquiry", issues: parsed.error.issues.map((i) => i.path.join(".")) },
+      { status: 422 },
     );
   }
+  const { enquiry, name, email, phone, organisation, message } = parsed.data;
+  const label = enquiryLabels[enquiry];
 
-  console.info("[enquiry]", JSON.stringify(enquiry));
-  if (deliveries.length) {
-    const results = await Promise.allSettled(deliveries);
-    const delivered = results.some((r) => r.status === "fulfilled" && r.value.ok);
-    if (!delivered) {
-      console.error("[enquiry] delivery failed", results);
-      return Response.json({ ok: false, error: "Delivery failed" }, { status: 502 });
-    }
-  }
-
-  return Response.json({ ok: true });
+  const ok = await deliver({
+    kind: "enquiry",
+    subject: `Website enquiry: ${label} — ${name}`,
+    rows: [
+      ["Division", label],
+      ["Name", name],
+      ["Email", email],
+      ["Telephone", phone],
+      ["Organisation", organisation],
+    ],
+    message,
+    replyTo: email,
+    payload: { enquiry, name, email, phone, organisation, message, receivedAt: new Date().toISOString() },
+  });
+  return ok
+    ? Response.json({ ok: true })
+    : Response.json({ ok: false, error: "Delivery failed" }, { status: 502 });
 }

@@ -145,8 +145,18 @@ export function SplitText({
     Children.map(node, (child, idx) => {
       if (typeof child === "string" || typeof child === "number") return words(String(child), undefined, `${key}${idx}-`);
       if (isValidElement(child)) {
-        const el = child as ReactElement<{ className?: string; children?: ReactNode }>;
+        const el = child as ReactElement<{ className?: string; children?: ReactNode; "data-split-keep"?: string }>;
         if (el.type === "br") return child;
+        // Elements marked data-split-keep (e.g. an underlined accent word) animate as one unit
+        if (el.props["data-split-keep"] !== undefined || (el.type as { splitKeep?: boolean }).splitKeep) {
+          return (
+            <span key={`${key}${idx}-keep`} className="mask">
+              <span className="word" style={{ "--w": w++ } as React.CSSProperties}>
+                {child}
+              </span>
+            </span>
+          );
+        }
         if (typeof el.props.children === "string") return words(el.props.children, el.props.className, `${key}${idx}-`);
         return render(el.props.children, `${key}${idx}-`);
       }

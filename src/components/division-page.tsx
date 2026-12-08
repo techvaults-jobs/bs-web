@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ViewTransition } from "react";
 import { cn } from "@/lib/utils";
 import { ArrowUpRight, Check, LifeBuoy, ShieldCheck } from "lucide-react";
 import { Faq } from "./faq";
@@ -8,66 +7,63 @@ import { divisions, type Division } from "@/lib/site";
 import { ButtonLink, Eyebrow, SectionHeading, tones } from "./kit";
 import { ProcessSection } from "./sections";
 import { Parallax, Reveal, SplitText, Stagger } from "./motion";
+import { TornEdge, Underline } from "./blocks";
 
 export function DivisionPage({ division }: { division: Division }) {
   const t = tones[division.tone];
   const other = divisions.find((d) => d.slug !== division.slug)!;
   const isSoul = division.tone === "soul";
+  const nameWords = division.name.split(" ");
+  const nameAccent = nameWords.pop()!;
+  const nameStart = nameWords.join(" ");
 
   return (
     <>
-      {/* Hero */}
-      <section className="container-page pb-16 pt-10 md:pb-24 md:pt-16 lg:pt-20">
-        <div className="grid items-end gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-6">
+      {/* Hero — template dark banner */}
+      <section className="relative overflow-hidden bg-ink pb-[clamp(5rem,9vw,8rem)] text-white">
+        <div className="absolute inset-0" aria-hidden>
+          <Image
+            src={division.image}
+            alt=""
+            fill
+            preload
+            fetchPriority="high"
+            placeholder="blur"
+            sizes="100vw"
+            className="animate-settle object-cover object-[60%_35%]"
+          />
+          <div className="absolute inset-0 bg-ink/60" />
+          <div className="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/55 to-transparent" />
+        </div>
+        <div className="container-page relative pt-40 md:pt-48 lg:pt-56">
+          <div className="max-w-3xl">
             <div className="animate-fade">
-              <Eyebrow tone={division.tone} className="mb-7">
+              <Eyebrow dark className="mb-5">
                 Division {division.index} · {division.sector}
               </Eyebrow>
             </div>
-            <h1 className="animate-rise text-display text-ink [animation-delay:80ms]">{division.name}</h1>
-            <p className="mt-8 max-w-xl animate-fade text-lead text-muted [animation-delay:280ms]">{division.intro}</p>
-            <div className="mt-10 flex animate-fade flex-col gap-3 [animation-delay:420ms] sm:flex-row">
-              <ButtonLink href={`/contact?enquiry=${division.slug}`} size="lg">
-                {division.ctaLabel}
+            <h1 className="draw-in animate-rise text-display text-white [animation-delay:80ms]">
+              {nameStart} <Underline>{nameAccent}</Underline>
+            </h1>
+            <p className="mt-8 max-w-xl animate-fade text-[1.0625rem] leading-[1.8] text-white/85 [animation-delay:280ms]">
+              {division.intro}
+            </p>
+            <div className="mt-10 flex animate-fade flex-wrap gap-4 [animation-delay:420ms]">
+              <ButtonLink href={isSoul ? "/#quick-booking" : `/contact?enquiry=${division.slug}`} variant={isSoul ? "gold" : "light"}>
+                {isSoul ? "Book a Session" : division.ctaLabel}
               </ButtonLink>
-              <ButtonLink href="#services" variant="outline" size="lg">
+              <ButtonLink href="#services" variant="ghost">
                 View services
               </ButtonLink>
-            </div>
-          </div>
-          <div className="lg:col-span-6">
-            <div className="relative">
-              <Parallax offset={30} className="aspect-[4/3] rounded-[2rem]">
-                {/* Morphs from the division card on the home page */}
-                <ViewTransition name={`division-${division.slug}`} share="morph" default="none">
-                  <Image
-                    src={division.image}
-                    alt={division.imageAlt}
-                    fill
-                    preload
-                    fetchPriority="high"
-                    placeholder="blur"
-                    sizes="(min-width: 1024px) 40rem, 100vw"
-                    className="object-cover"
-                  />
-                </ViewTransition>
-              </Parallax>
-              <div
-                aria-hidden
-                className={cn(
-                  "absolute inset-x-8 -bottom-1.5 h-1.5 origin-left animate-[grow_1.2s_var(--ease-out-soft)_0.5s_both] rounded-full",
-                  t.solid,
-                )}
-              />
             </div>
           </div>
         </div>
       </section>
 
       {/* Overview + focus areas */}
-      <section className={cn("section-y", t.soft)}>
-        <div className="container-page">
+      <section className="relative bg-sand">
+        <TornEdge className="text-sand" />
+        <div className="container-page section-y">
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">
               <SectionHeading tone={division.tone} eyebrow="Focus areas" title="How we support our clients." />
@@ -99,8 +95,9 @@ export function DivisionPage({ division }: { division: Division }) {
       </section>
 
       {/* Services */}
-      <section id="services" className="section-y">
-        <div className="container-page grid gap-14 lg:grid-cols-12 lg:gap-20">
+      <section id="services" className="relative bg-ivory">
+        <TornEdge className="text-ivory" variant={2} />
+        <div className="container-page section-y grid gap-14 lg:grid-cols-12 lg:gap-20">
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-32">
               <SectionHeading
@@ -168,11 +165,12 @@ export function DivisionPage({ division }: { division: Division }) {
       </section>
 
       {/* Philosophy */}
-      <section className="relative overflow-hidden bg-ink text-ivory">
+      <section className="relative overflow-x-clip bg-teal text-white">
+        <TornEdge className="text-teal" variant={1} />
         <div
           aria-hidden
           className={cn(
-            "pointer-events-none absolute left-1/2 top-1/2 size-[40rem] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-25 blur-3xl",
+            "pointer-events-none absolute left-1/2 top-1/2 size-[40rem] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-20 blur-3xl",
             isSoul ? "bg-soul" : "bg-south",
           )}
         />
@@ -182,7 +180,7 @@ export function DivisionPage({ division }: { division: Division }) {
               Our philosophy
             </Eyebrow>
           </Reveal>
-          <SplitText as="p" className="font-serif text-h2 leading-[1.2]! text-ivory">
+          <SplitText as="p" className="font-serif text-h2 leading-[1.2]! text-white">
             {`“${division.philosophy}”`}
           </SplitText>
         </div>

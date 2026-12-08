@@ -65,7 +65,7 @@ const sections = [
 export default function PrivacyPage() {
   return (
     <>
-      <PageHero eyebrow="Privacy notice" title="Your privacy matters to us." lead="This notice explains what information we collect through this website, how we use it and the choices you have." />
+      <PageHero eyebrow="Privacy notice" title="Your Privacy Matters" accent="to Us" image="/images/ng/hands-lagos.jpg" lead="This notice explains what information we collect through this website, how we use it and the choices you have." />
       <section className="container-page pb-20 md:pb-28">
         <div className="grid gap-12 lg:grid-cols-12">
           <nav aria-label="On this page" className="hidden lg:col-span-4 lg:block">

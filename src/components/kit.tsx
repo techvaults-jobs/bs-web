@@ -1,8 +1,10 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { RiLoginCircleLine } from "@remixicon/react";
+import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { SplitText } from "./motion";
+import { Underline } from "./blocks";
 import type { Division } from "@/lib/site";
 
 export const tones = {
@@ -13,6 +15,7 @@ export const tones = {
 
 export type Tone = keyof typeof tones | Division["tone"];
 
+/** Template eyebrow: tracked uppercase label in the accent colour. */
 export function Eyebrow({
   children,
   tone = "group",
@@ -25,41 +28,54 @@ export function Eyebrow({
   dark?: boolean;
 }) {
   return (
-    <p className={cn("eyebrow flex items-center gap-3", dark ? "text-gold" : tones[tone].ink, className)}>
-      <span aria-hidden className={cn("h-px w-8", dark ? "bg-gold" : tones[tone].solid)} />
+    <p className={cn("eyebrow", dark ? "text-gold-light" : tone === "group" ? "text-gold-ink" : tones[tone].ink, className)}>
       {children}
     </p>
   );
 }
 
+/**
+ * Template section heading: eyebrow, Castoro title with an italic accent word
+ * carrying the hand-drawn underline, and an optional lead paragraph.
+ */
 export function SectionHeading({
   eyebrow,
   title,
+  accent,
   lead,
   tone = "group",
   align = "left",
   dark = false,
   as = "h2",
+  className,
 }: {
   eyebrow?: string;
   title: React.ReactNode;
+  accent?: string;
   lead?: React.ReactNode;
   tone?: Tone;
   align?: "left" | "center";
   dark?: boolean;
   as?: "h1" | "h2";
+  className?: string;
 }) {
   return (
-    <div className={cn("max-w-3xl", align === "center" && "mx-auto text-center [&>p:first-child]:justify-center")}>
+    <div className={cn("max-w-3xl", align === "center" && "mx-auto text-center", className)}>
       {eyebrow && (
-        <Eyebrow tone={tone} dark={dark} className="mb-5">
+        <Eyebrow tone={tone} dark={dark} className="mb-4">
           {eyebrow}
         </Eyebrow>
       )}
-      <SplitText as={as} className={cn(as === "h1" ? "text-h1" : "text-h2", dark ? "text-ivory" : "text-ink")}>
+      <SplitText as={as} className={cn(as === "h1" ? "text-h1" : "text-h2", dark ? "text-white" : "text-ink")}>
         {title}
+        {accent && (
+          <>
+            {" "}
+            <Underline>{accent}</Underline>
+          </>
+        )}
       </SplitText>
-      {lead && <p className={cn("mt-6 text-lead", dark ? "text-ivory/75" : "text-muted")}>{lead}</p>}
+      {lead && <p className={cn("mt-7 text-[1.0625rem] leading-[1.8]", dark ? "text-white/80" : "text-muted")}>{lead}</p>}
     </div>
   );
 }
@@ -74,7 +90,7 @@ export function ButtonLink({
 }: {
   href: string;
   children: React.ReactNode;
-  variant?: "default" | "outline" | "light" | "ghost" | "gold";
+  variant?: "default" | "dark" | "outline" | "light" | "ghost" | "gold";
   size?: "default" | "sm" | "lg";
   className?: string;
 }) {
@@ -82,7 +98,7 @@ export function ButtonLink({
     <Button asChild variant={variant} size={size} className={className}>
       <Link href={href}>
         {children}
-        <ArrowRight aria-hidden data-icon="arrow" />
+        <RiLoginCircleLine aria-hidden data-icon="arrow" />
       </Link>
     </Button>
   );

@@ -5,7 +5,7 @@ import { Eyebrow, SectionHeading } from "@/components/kit";
 import { Parallax, Reveal, SplitText, Stagger } from "@/components/motion";
 import { mission, site, values, vision } from "@/lib/site";
 import { GroupStructure } from "@/components/group-structure";
-import togetherImage from "../../../public/images/group-together.jpg";
+import togetherImage from "../../../public/images/ng/portrait-ankara.jpg";
 
 export const metadata: Metadata = {
   title: "About the Group",
@@ -18,11 +18,9 @@ export default function AboutPage() {
     <>
       <PageHero
         eyebrow="About the Group"
-        title={
-          <>
-            Human-centred solutions, guided by <span className="italic text-gold-ink">strategic thinking.</span>
-          </>
-        }
+        title="Human-Centred Solutions, Guided by Strategic"
+        accent="Thinking"
+        image="/images/ng/hero-2.jpg"
         lead="The Big Sek Group is a diversified business group established to deliver professional services across behavioural health, psychological wellness, executive consulting and strategic business advisory."
       />
 
@@ -33,7 +31,7 @@ export default function AboutPage() {
             <Parallax offset={40} className="aspect-[4/5] rounded-[2rem]">
               <Image
                 src={togetherImage}
-                alt="Colleagues joining hands in a show of unity"
+                alt="A smiling Nigerian woman in ankara print"
                 fill
                 preload
                 placeholder="blur"

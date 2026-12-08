@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { ViewTransition } from "react";
-import { Manrope, Newsreader } from "next/font/google";
+import { Castoro, Plus_Jakarta_Sans } from "next/font/google";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { SmoothScroll } from "@/components/motion";
@@ -8,14 +8,14 @@ import { divisions, site, siteUrl } from "@/lib/site";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 
-const manrope = Manrope({
-  variable: "--font-manrope",
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
   subsets: ["latin"],
   display: "swap",
 });
 
-const newsreader = Newsreader({
-  variable: "--font-newsreader",
+const castoro = Castoro({
+  variable: "--font-castoro",
   subsets: ["latin"],
   weight: "400",
   style: ["normal", "italic"],
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#faf8f4",
+  themeColor: "#181f30",
 };
 
 const jsonLd = {
@@ -62,7 +62,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en-GB"
-      className={cn("antialiased", manrope.variable, newsreader.variable)}
+      className={cn("antialiased", jakarta.variable, castoro.variable)}
       suppressHydrationWarning
     >
       <head>

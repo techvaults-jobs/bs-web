@@ -45,7 +45,7 @@ function SelectTrigger({
       data-size={size}
       className={cn(
         "group/select",
-        fieldStyles, "flex h-13 items-center justify-between gap-2 py-3 pr-3 text-left data-placeholder:text-muted/70 data-[state=open]:border-ink data-[state=open]:ring-4 data-[state=open]:ring-gold/25 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-2 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+        fieldStyles, "flex h-13 items-center justify-between gap-2 py-3 pr-3 text-left data-placeholder:text-muted data-[state=open]:border-ink data-[state=open]:ring-4 data-[state=open]:ring-gold/25 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-2 [&_svg]:pointer-events-none [&_svg]:shrink-0",
         className
       )}
       {...props}

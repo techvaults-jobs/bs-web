@@ -1,216 +1,327 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ViewTransition } from "react";
+import {
+  RiCalendarLine,
+  RiDraftLine,
+  RiHandHeartLine,
+  RiLoginCircleLine,
+  RiQuestionAnswerLine,
+  RiRefreshLine,
+  RiSearchEyeLine,
+} from "@remixicon/react";
 import { cn } from "@/lib/utils";
-import { ArrowUpRight } from "lucide-react";
-import { approach, divisions, values, type Division } from "@/lib/site";
-import { ButtonLink, Eyebrow, SectionHeading, tones } from "./kit";
-import { Marquee, Reveal, ScrollLine, SplitText, Stagger } from "./motion";
+import { approach, homeServices, type Division } from "@/lib/site";
+import { ButtonLink, Eyebrow, SectionHeading } from "./kit";
+import { CheckList, Scribble, TornEdge, Underline } from "./blocks";
+import { Reveal, Stagger } from "./motion";
+import { ContactForm } from "./contact-form";
 
-/** Large division card — the signature component of the group site. */
-export function DivisionCard({ division }: { division: Division }) {
-  const t = tones[division.tone];
+/* ─────────────── Services showcase (template "Here to Help") ─────────────── */
+export function ServicesShowcase() {
+  const [a, b, c, d] = homeServices;
+  return (
+    <section className="relative bg-sand">
+      <TornEdge className="text-sand" />
+      <div className="container-page section-y grid items-center gap-14 lg:grid-cols-12 lg:gap-12">
+        <div className="lg:col-span-5">
+          <SectionHeading eyebrow="Our Services" title="Care for Every Season of" accent="Life" />
+          <Reveal delay={0.15}>
+            <p className="mt-9 font-serif text-[1.4375rem] italic leading-snug text-ink">We believe effective support is:</p>
+            <CheckList
+              className="mt-6"
+              items={[
+                "Grounded in compassion and confidentiality.",
+                "Tailored to you as an individual, couple or organisation.",
+                "Delivered with professionalism and clear communication.",
+                "Focused on meaningful, lasting change.",
+              ]}
+            />
+            <ButtonLink href="/#quick-booking" className="mt-10">
+              Book a Session
+            </ButtonLink>
+          </Reveal>
+        </div>
+
+        <div className="grid gap-5 sm:grid-cols-2 lg:col-span-7">
+          <Stagger className="flex flex-col gap-5 sm:pt-16">
+            <ServiceCard {...a} />
+            <ServiceCard {...c} />
+          </Stagger>
+          <Stagger className="flex flex-col gap-5">
+            <ServiceCard {...b} />
+            <ServiceCard {...d} />
+          </Stagger>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ServiceCard({ eyebrow, title, href, image, alt, tone }: (typeof homeServices)[number]) {
+  const teal = tone === "teal";
   return (
     <Link
-      href={`/${division.slug}`}
-      className="group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-white transition-[box-shadow,transform] duration-700 ease-out-soft hover:-translate-y-1.5 hover:shadow-[0_40px_80px_-40px_rgba(24,31,48,0.45)]"
+      href={href}
+      className={cn(
+        "group block overflow-hidden rounded-[1.25rem] transition-[transform,box-shadow] duration-700 ease-out-soft hover:-translate-y-1.5 hover:shadow-[0_30px_60px_-30px_rgba(24,31,48,0.45)]",
+        teal ? "bg-teal text-white" : "bg-white text-ink",
+      )}
     >
-      <div className="relative aspect-[4/3] overflow-hidden sm:aspect-[16/10]">
-        {/* Shares a view-transition name with the division page hero, so the photo morphs on navigation */}
-        <ViewTransition name={`division-${division.slug}`} share="morph" default="none">
-          <Image
-            src={division.image}
-            alt={division.imageAlt}
-            fill
-            placeholder="blur"
-            sizes="(min-width: 1024px) 40rem, 100vw"
-            className="object-cover transition-transform duration-[1400ms] ease-out-soft group-hover:scale-[1.06]"
-          />
-        </ViewTransition>
-        <div
-          aria-hidden
-          className="absolute inset-0 bg-gradient-to-t from-ink/35 via-transparent to-transparent opacity-0 transition-opacity duration-700 group-hover:opacity-100"
+      <div className="relative aspect-[17/10] overflow-hidden">
+        <Image
+          src={image}
+          alt={alt}
+          fill
+          sizes="(min-width: 1024px) 20rem, (min-width: 640px) 45vw, 100vw"
+          className="object-cover object-[50%_30%] transition-transform duration-[1400ms] ease-out-soft group-hover:scale-[1.06]"
         />
-        <span className="absolute left-5 top-5 flex items-center gap-2 rounded-full bg-white/95 px-3.5 py-1.5 text-xs font-semibold text-ink backdrop-blur">
-          <span aria-hidden className={cn("size-2 rounded-full", t.solid)} />
-          Division {division.index}
-        </span>
-        <span
-          aria-hidden
-          className="absolute bottom-5 right-5 grid size-12 translate-y-3 place-items-center rounded-full bg-ivory text-ink opacity-0 transition-all duration-500 ease-out-soft group-hover:translate-y-0 group-hover:opacity-100"
-        >
-          <ArrowUpRight className="size-5" />
-        </span>
       </div>
-      <div className="flex flex-1 flex-col p-7 md:p-10">
-        <p className={cn("eyebrow", t.ink)}>{division.sector}</p>
-        <h3 className="mt-4 text-h3 text-ink">{division.name}</h3>
-        <p className="mt-4 text-muted">{division.short}</p>
-        <ul className="mt-7 flex flex-wrap gap-2">
-          {division.pillars.map((p) => (
-            <li
-              key={p.title}
-              className={cn(
-                "rounded-full border border-line px-3.5 py-1.5 text-sm text-ink/80 transition-colors duration-500",
-                division.tone === "soul" ? "group-hover:border-soul/50" : "group-hover:border-south/50",
-              )}
-            >
-              {p.title}
-            </li>
-          ))}
-        </ul>
-        <span className={cn("mt-auto inline-flex items-center gap-1.5 pt-9 font-semibold", t.ink)}>
-          Explore {division.name}
-          <ArrowUpRight
-            aria-hidden
-            className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-          />
+      <div className="p-7 md:p-8">
+        <p className={cn("eyebrow text-[0.75rem]!", teal ? "text-gold-light" : "text-gold-ink")}>{eyebrow}</p>
+        <h3 className="mt-3 font-serif text-[1.4375rem] leading-[1.35]">{title}</h3>
+        <span className="mt-6 inline-flex items-center gap-2.5 text-[0.875rem] font-medium">
+          Read More
+          <RiLoginCircleLine aria-hidden className="size-5 transition-transform duration-300 group-hover:translate-x-1" />
         </span>
       </div>
     </Link>
   );
 }
 
-export function DivisionsGrid() {
+/* ─────────────── Division feature (template "Psychotherapy" / "Couples Therapy") ─────────────── */
+export function DivisionFeature({ division, variant }: { division: Division; variant: "teal" | "sand" }) {
+  const teal = variant === "teal";
+  const words = division.name.split(" ");
+  const accent = words.pop()!;
   return (
-    <Stagger className="grid gap-6 lg:grid-cols-2 lg:gap-8">
-      {divisions.map((d) => (
-        <div key={d.slug} className="h-full">
-          <DivisionCard division={d} />
+    <section className={cn("relative", teal ? "bg-teal text-white" : "bg-sand text-ink")}>
+      <TornEdge className={teal ? "text-teal" : "text-sand"} variant={teal ? 1 : 0} flip={!teal} />
+      <div className="container-page section-y grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
+        <Reveal variant="scale" className={cn("lg:col-span-6", !teal && "lg:order-2")}>
+          <CirclePhoto
+            src={division.slug === "the-resilient-soul" ? "/images/ng/feature-soul.jpg" : "/images/ng/feature-south.jpg"}
+            alt={
+              division.slug === "the-resilient-soul"
+                ? "A joyful Nigerian woman in a head-wrap, smiling broadly"
+                : "Two Nigerian colleagues smiling while working together"
+            }
+            dark={teal}
+          />
+        </Reveal>
+
+        <div className="lg:col-span-6">
+          <SectionHeading
+            dark={teal}
+            eyebrow={`Division ${division.index} · ${teal ? "Wellness" : "Advisory"}`}
+            title={words.join(" ")}
+            accent={accent}
+          />
+          <Reveal delay={0.15}>
+            <p className={cn("mt-7 max-w-xl leading-[1.8]", teal ? "text-white/85" : "text-muted")}>{division.intro}</p>
+            <CheckList
+              className="mt-8"
+              columns={2}
+              dark={teal}
+              bold={!teal}
+              items={division.pillars
+                .map((p) => p.title)
+                .concat(teal ? ["Grief & bereavement", "Wellness education"] : ["Leadership support", "Market expansion"])}
+            />
+            <div className="mt-10 flex flex-wrap items-center gap-4">
+              <span
+                className={cn(
+                  "inline-flex h-[3.3rem] items-center rounded-full border px-7 text-[0.875rem] font-medium",
+                  teal ? "border-white/70" : "border-ink/60",
+                )}
+              >
+                {teal ? "Confidential & personalised" : "Local & international"}
+              </span>
+              <ButtonLink
+                href={teal ? "/#quick-booking" : `/contact?enquiry=${division.slug}`}
+                variant={teal ? "light" : "default"}
+              >
+                {teal ? "Book a Session" : division.ctaLabel}
+              </ButtonLink>
+              <Link
+                href={`/${division.slug}`}
+                className={cn(
+                  "inline-flex items-center gap-2 text-[0.875rem] font-medium underline-offset-[6px] hover:underline",
+                  teal ? "text-white" : "text-ink",
+                )}
+              >
+                More about {division.name}
+              </Link>
+            </div>
+          </Reveal>
         </div>
-      ))}
-    </Stagger>
+      </div>
+    </section>
   );
 }
 
+/** Photo in an organic circle with a backing disc and hand-drawn scribble (template illustration frame). */
+export function CirclePhoto({ src, alt, dark = false }: { src: string; alt: string; dark?: boolean }) {
+  return (
+    <div className="relative mx-auto aspect-square w-full max-w-[34rem]">
+      <div className={cn("absolute inset-[4%] translate-x-[4%] translate-y-[3%] rounded-full", dark ? "bg-teal-deep" : "bg-[#e6dfd3]")} />
+      <div className="absolute inset-[4%] overflow-hidden rounded-full">
+        <Image src={src} alt={alt} fill sizes="(min-width: 1024px) 34rem, 90vw" className="object-cover object-[50%_25%]" />
+      </div>
+      <Scribble
+        className={cn("absolute -left-[2%] top-0 w-[30%] animate-[float_9s_ease-in-out_infinite]", dark ? "text-white/80" : "text-ink/70")}
+      />
+      <span aria-hidden className={cn("absolute bottom-[10%] right-[2%] size-4 rounded-full", dark ? "bg-gold" : "bg-teal")} />
+    </div>
+  );
+}
+
+/* ─────────────── Process (template "Therapy Process") ─────────────── */
+const stepIcons = [RiQuestionAnswerLine, RiSearchEyeLine, RiDraftLine, RiHandHeartLine, RiRefreshLine];
+
 export function ProcessSection({ id = "approach" }: { id?: string }) {
   return (
-    <section id={id} data-scroll-scope="" className="section-y border-t border-line">
-      <div className="container-page">
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <SectionHeading eyebrow="How we work" title="A thoughtful, professional approach." />
-          </div>
-          <Reveal className="lg:col-span-5" delay={0.15}>
-            <p className="text-lead text-muted">
-              Our delivery model is shaped by the needs of each client and engagement — whether the work is personal or
-              organisational.
-            </p>
-          </Reveal>
-        </div>
-        <ScrollLine className="mt-14 hidden lg:mt-20 lg:block" />
-        <Stagger
-          as="ol"
-          data-scroll-timeline=""
-          className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2 lg:mt-8 lg:grid-cols-5"
-        >
-          {approach.map((step, i) => (
-            <li
-              key={step.title}
-              className="group flex flex-col bg-ivory p-6 transition-colors duration-500 hover:bg-white sm:p-7 lg:p-8"
-            >
-              <span className="font-serif text-[2.25rem] italic leading-none text-gold-ink transition-transform duration-500 ease-out-soft group-hover:-translate-y-1 lg:text-[2.75rem]">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <h3 className="mt-5 font-sans text-h4 font-semibold text-ink lg:mt-12">{step.title}</h3>
-              <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">{step.body}</p>
-            </li>
-          ))}
+    <section id={id} className="relative bg-ivory">
+      <TornEdge className="text-ivory" variant={2} />
+      <div className="container-page section-y">
+        <SectionHeading align="center" eyebrow="How We Work" title="Our" accent="Process" />
+        <Stagger as="ol" className="mt-16 grid gap-12 sm:grid-cols-2 lg:mt-20 lg:grid-cols-5 lg:gap-6">
+          {approach.map((step, i) => {
+            const Icon = stepIcons[i];
+            return (
+              <li key={step.title} className="group relative text-center">
+                {i < approach.length - 1 && (
+                  <span
+                    aria-hidden
+                    className="absolute left-[calc(50%+3.5rem)] right-[calc(-50%+3.5rem)] top-9 hidden h-px bg-ink/40 lg:block"
+                  />
+                )}
+                <span className="relative mx-auto grid size-[4.5rem] place-items-center text-ink transition-transform duration-500 ease-out-soft group-hover:-translate-y-1">
+                  <Icon aria-hidden className="size-14" />
+                  <span aria-hidden className="absolute bottom-1 right-0 size-3.5 rounded-full bg-gold/80" />
+                </span>
+                <p className="eyebrow mt-6 text-[0.8125rem]! text-gold-ink">Step {i + 1}</p>
+                <h3 className="mt-2 font-serif text-[1.875rem] leading-tight">{step.title}</h3>
+                <p className="mx-auto mt-3 max-w-[16rem] text-muted">{step.body}</p>
+              </li>
+            );
+          })}
         </Stagger>
       </div>
     </section>
   );
 }
 
-/** Values ticker — a quiet, continuous statement of what the Group stands for. */
-export function ValuesMarquee() {
-  return (
-    <section aria-label="Our values" className="border-y border-line bg-ivory py-7 md:py-9">
-      <Marquee className="[mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
-        {values.map((v) => (
-          <span key={v.title} className="flex items-center">
-            <span className="px-8 font-serif text-[1.75rem] italic text-ink md:px-12 md:text-[2.5rem]">{v.title}</span>
-            <span aria-hidden className="size-2 rotate-45 bg-gold" />
-          </span>
-        ))}
-      </Marquee>
-    </section>
-  );
-}
-
+/* ─────────────── Booking / enquiry band (template "Get Matched") ─────────────── */
 export function CtaBand() {
   return (
-    <section className="container-page pb-20 md:pb-28">
-      <Reveal variant="scale">
-        <div className="relative overflow-hidden rounded-[2rem] bg-ink px-6 py-16 text-ivory md:px-14 md:py-20 lg:px-20 lg:py-24">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -right-32 -top-32 size-[28rem] animate-[pulse_8s_ease-in-out_infinite] rounded-full bg-[radial-gradient(circle,rgba(185,151,96,0.28),transparent_65%)]"
+    <section className="relative bg-ink text-white">
+      <TornEdge className="text-ink" variant={1} />
+      <div className="absolute inset-0 overflow-hidden" aria-hidden>
+        <Image src="/images/ng/booking-bg.jpg" alt="" fill sizes="100vw" className="object-cover object-[50%_40%] opacity-55" />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/80 to-ink/50" />
+      </div>
+      <div className="container-page section-y relative grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-6">
+          <SectionHeading
+            dark
+            eyebrow="Get in Touch"
+            title="Begin a Confidential"
+            accent="Conversation"
+            lead="Whether you are looking for personal support or strategic advice, tell us a little about what you need and we will connect you with the right division — in person or online."
           />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -bottom-40 -left-24 size-[26rem] rounded-full bg-[radial-gradient(circle,rgba(169,142,193,0.22),transparent_65%)]"
-          />
-          <div className="relative grid gap-12 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-7">
-              <Eyebrow dark className="mb-5">
-                Begin a conversation
-              </Eyebrow>
-              <SplitText className="text-h2 text-ivory">
-                Whether the next step is personal or professional, we are ready to listen.
-              </SplitText>
-            </div>
-            <Stagger className="flex flex-col gap-3 lg:col-span-5">
-              {divisions.map((d) => (
-                <Link
-                  key={d.slug}
-                  href={`/contact?enquiry=${d.slug}`}
-                  className="group flex items-center justify-between gap-4 rounded-2xl border border-ivory/15 p-5 transition-[border-color,background-color,transform] duration-500 ease-out-soft hover:-translate-y-0.5 hover:border-ivory/40 hover:bg-ivory/5"
-                >
-                  <span>
-                    <span className={cn("eyebrow block", d.tone === "soul" ? "text-soul" : "text-south-light")}>{d.name}</span>
-                    <span className="mt-1 block text-lg font-medium">{d.ctaLabel}</span>
-                  </span>
-                  <span className="grid size-10 shrink-0 place-items-center rounded-full border border-ivory/20 transition-colors duration-500 group-hover:border-ivory group-hover:bg-ivory group-hover:text-ink">
-                    <ArrowUpRight aria-hidden className="size-4" />
-                  </span>
-                </Link>
-              ))}
-              <div className="mt-2">
-                <ButtonLink href="/contact" variant="light">
-                  General enquiry
-                </ButtonLink>
-              </div>
-            </Stagger>
-          </div>
+          <Reveal delay={0.2}>
+            <Link
+              href="/#quick-booking"
+              className="group mt-10 inline-flex flex-col gap-1 rounded-2xl border border-white/80 px-9 py-6 transition-colors duration-500 hover:bg-white hover:text-ink"
+            >
+              <span className="text-[0.875rem] font-bold uppercase tracking-[0.06em]">Book now</span>
+              <span className="flex items-center gap-3 font-serif text-[1.875rem] leading-none">
+                <RiCalendarLine aria-hidden className="size-7" />
+                Book a Session
+              </span>
+            </Link>
+          </Reveal>
         </div>
-      </Reveal>
+        <Reveal delay={0.1} className="lg:col-span-5 lg:col-start-8">
+          <ContactForm variant="glass" />
+        </Reveal>
+      </div>
     </section>
   );
 }
 
-/** Interior page hero — editorial title with an on-load entrance. */
+/* ─────────────── Leadership (template "Join our community" layout) ─────────────── */
+export function LeadershipSection({ founder }: { founder: string }) {
+  return (
+    <section className="relative bg-sand">
+      <TornEdge className="text-sand" />
+      <div className="container-page section-y grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-6">
+          <SectionHeading eyebrow="Leadership" title="The Vision Behind the" accent="Group" />
+          <Reveal delay={0.15}>
+            <p className="mt-7 max-w-xl leading-[1.8] text-muted">
+              Founded and owned by <span className="font-medium text-ink">{founder}</span>, an entrepreneur with an
+              academic background in Psychology and a strong interest in human behaviour, leadership, relationships and
+              organisational development.
+            </p>
+            <div className="mt-10 flex flex-wrap items-center gap-4">
+              <ButtonLink href="/about#founder">Meet Our Founder</ButtonLink>
+              <ButtonLink href="/about" variant="outline">
+                About the Group
+              </ButtonLink>
+            </div>
+          </Reveal>
+        </div>
+        <Reveal variant="scale" className="lg:col-span-6">
+          <CirclePhoto src="/images/ng/community.jpg" alt="A group of Nigerian friends laughing together" />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/* ─────────────── Inner page banner (template inner-page hero) ─────────────── */
 export function PageHero({
   eyebrow,
   title,
+  accent,
   lead,
-  tone = "group",
+  image = "/images/ng/booking-bg.jpg",
 }: {
   eyebrow: string;
   title: React.ReactNode;
+  accent?: string;
   lead?: React.ReactNode;
-  tone?: keyof typeof tones;
+  image?: string;
 }) {
   return (
-    <section className="container-page pb-14 pt-14 md:pb-20 md:pt-20 lg:pt-28">
-      <div className="animate-fade">
-        <Eyebrow tone={tone} className="mb-6">
-          {eyebrow}
-        </Eyebrow>
+    <section className="relative overflow-hidden bg-ink pb-[clamp(4rem,8vw,7rem)] text-white">
+      <div className="absolute inset-0" aria-hidden>
+        <Image src={image} alt="" fill preload sizes="100vw" className="animate-settle object-cover object-[50%_35%]" />
+        <div className="absolute inset-0 bg-ink/65" />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink/85 via-ink/50 to-transparent" />
       </div>
-      <h1 className="max-w-5xl animate-rise text-h1 text-ink [animation-delay:80ms]">{title}</h1>
-      {lead && <p className="mt-8 max-w-2xl animate-fade text-lead text-muted [animation-delay:250ms]">{lead}</p>}
-      <div aria-hidden className="mt-14 h-px origin-left animate-[grow_1.4s_var(--ease-out-soft)_0.4s_both] bg-line md:mt-20" />
+      <div className="container-page relative pt-40 md:pt-48 lg:pt-56">
+        <div className="animate-fade">
+          <Eyebrow dark className="mb-5">
+            {eyebrow}
+          </Eyebrow>
+        </div>
+        <h1 className="draw-in max-w-4xl animate-rise text-h1 text-white [animation-delay:80ms]">
+          {title}
+          {accent && (
+            <>
+              {" "}
+              <Underline>{accent}</Underline>
+            </>
+          )}
+        </h1>
+        {lead && (
+          <p className="mt-7 max-w-2xl animate-fade text-[1.0625rem] leading-[1.8] text-white/80 [animation-delay:250ms]">{lead}</p>
+        )}
+      </div>
+      {/* Torn edge into the page body */}
+      <TornEdge className="top-auto! bottom-0 text-ivory" variant={2} />
     </section>
   );
 }

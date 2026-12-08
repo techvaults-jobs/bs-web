@@ -21,11 +21,9 @@ export default function ContactPage() {
     <>
       <PageHero
         eyebrow="Contact & enquiries"
-        title={
-          <>
-            Let’s begin a <span className="italic text-gold-ink">conversation.</span>
-          </>
-        }
+        title="Let’s Begin a"
+        accent="Conversation"
+        image="/images/ng/portrait-ankara.jpg"
         lead="Tell us a little about what you need. Your enquiry will be directed to the right division and handled with care and confidentiality."
       />
 

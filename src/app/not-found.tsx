@@ -1,14 +1,13 @@
-import { ButtonLink, Eyebrow } from "@/components/kit";
+import { ButtonLink } from "@/components/kit";
+import { PageHero } from "@/components/sections";
 
 export default function NotFound() {
   return (
-    <section className="container-page section-y">
-      <Eyebrow className="mb-6">Page not found</Eyebrow>
-      <h1 className="max-w-3xl text-h1">We couldn’t find the page you were looking for.</h1>
-      <p className="mt-6 max-w-xl text-lead text-muted">It may have moved, or the link may be incorrect.</p>
-      <ButtonLink href="/" className="mt-10">
-        Return home
-      </ButtonLink>
-    </section>
+    <>
+      <PageHero eyebrow="Page not found" title="We Couldn’t Find" accent="That Page" lead="It may have moved, or the link may be incorrect." />
+      <section className="container-page pb-24 pt-16">
+        <ButtonLink href="/">Return home</ButtonLink>
+      </section>
+    </>
   );
 }

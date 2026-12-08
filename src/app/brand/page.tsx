@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import clsx from "clsx";
 import { Download } from "lucide-react";
-import { Eyebrow } from "@/components/kit";
+import { PageHero } from "@/components/sections";
 
 export const metadata: Metadata = {
   title: "Brand Assets",
@@ -67,13 +67,14 @@ function DownloadLinks({ file }: { file: string }) {
 
 export default function BrandPage() {
   return (
+    <>
+    <PageHero
+      eyebrow="Brand assets"
+      title="The Big Sek Group"
+      accent="Identity"
+      lead="The BS monogram, redrawn as precise vector artwork from the client’s original logo, with the variants needed for web, print and social use."
+    />
     <div className="container-page section-y">
-      <Eyebrow className="mb-6">Brand assets</Eyebrow>
-      <h1 className="max-w-4xl text-h1">The Big Sek Group identity.</h1>
-      <p className="mt-6 max-w-2xl text-lead text-muted">
-        The BS monogram, redrawn as precise vector artwork from the client’s original logo, with the variants needed for
-        web, print and social use.
-      </p>
 
       <div className="mt-16 space-y-16">
         {logos.map((group) => (
@@ -154,5 +155,6 @@ export default function BrandPage() {
         </ul>
       </section>
     </div>
+    </>
   );
 }

@@ -8,8 +8,8 @@
  * lavender, teal, ivory). Text colours are tuned to pass WCAG 2.2 AA.
  */
 @theme {
-  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-castoro), ui-serif, Georgia, serif;
 
   /* Group */
   --color-ink: #181f30;
@@ -36,27 +36,34 @@
 
   --color-danger: #a4262c;
 
+  /* Template roles (Lycka "Trendy" layout) mapped onto the brand */
+  --color-teal: #285758; /* template teal → deepened brand teal */
+  --color-teal-deep: #1f4647;
+  --color-teal-soft: #dfe9e8;
+  --color-gold-light: #e2cba0; /* gold for small text on teal/navy */
+
   /* Fluid type scale — 360px → 1440px viewports */
-  --text-display: clamp(2.75rem, 1.6rem + 5.1vw, 5.75rem);
-  --text-display--line-height: 1.02;
-  --text-display--letter-spacing: -0.025em;
-  --text-h1: clamp(2.5rem, 1.75rem + 3.4vw, 4.5rem);
-  --text-h1--line-height: 1.05;
-  --text-h1--letter-spacing: -0.02em;
-  --text-h2: clamp(2rem, 1.5rem + 2.2vw, 3.25rem);
-  --text-h2--line-height: 1.1;
-  --text-h2--letter-spacing: -0.015em;
-  --text-h3: clamp(1.375rem, 1.2rem + 0.75vw, 1.875rem);
-  --text-h3--line-height: 1.25;
-  --text-h4: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+  /* Template scale: hero 85px, section 56px, card 23–30px (Castoro 400) */
+  --text-display: clamp(2.75rem, 1.55rem + 4.6vw, 5.3125rem);
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.01em;
+  --text-h1: clamp(2.5rem, 1.7rem + 3.2vw, 4.5rem);
+  --text-h1--line-height: 1.08;
+  --text-h1--letter-spacing: -0.01em;
+  --text-h2: clamp(2.125rem, 1.6rem + 2vw, 3.5rem);
+  --text-h2--line-height: 1.13;
+  --text-h2--letter-spacing: -0.005em;
+  --text-h3: clamp(1.5rem, 1.3rem + 0.75vw, 1.875rem);
+  --text-h3--line-height: 1.2;
+  --text-h4: clamp(1.25rem, 1.15rem + 0.35vw, 1.4375rem);
   --text-h4--line-height: 1.4;
   --text-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
   --text-lead--line-height: 1.6;
-  --text-body: clamp(1rem, 0.98rem + 0.1vw, 1.0625rem);
-  --text-body--line-height: 1.7;
-  --text-eyebrow: 0.75rem;
+  --text-body: 1rem;
+  --text-body--line-height: 1.75;
+  --text-eyebrow: 0.9375rem;
   --text-eyebrow--line-height: 1.4;
-  --text-eyebrow--letter-spacing: 0.16em;
+  --text-eyebrow--letter-spacing: 0.2em;
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
@@ -107,6 +114,14 @@
       transform: scaleX(1);
     }
   }
+  @keyframes kenburns {
+    from {
+      transform: scale(1.12);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
   @keyframes float {
     50% {
       transform: translateY(-8px);
@@ -125,9 +140,10 @@
   --card-foreground: var(--color-ink);
   --popover: #ffffff;
   --popover-foreground: var(--color-ink);
-  --primary: var(--color-ink);
-  --primary-foreground: var(--color-ivory);
+  --primary: var(--color-teal);
+  --primary-foreground: #ffffff;
   --secondary: var(--color-sand);
+  /* surfaces follow the template: white + light sand sections */
   --secondary-foreground: var(--color-ink);
   --muted: var(--color-sand);
   --muted-foreground: var(--color-muted);
@@ -266,6 +282,30 @@
     transform: translateY(110%);
   }
 
+  /* Hand-drawn underline: draws in after its heading reveals */
+  .js [data-split] .underline-stroke {
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 1.1s var(--ease-in-out-soft) calc(var(--reveal-delay, 0s) + 0.45s);
+  }
+  .js [data-split][data-shown] .underline-stroke {
+    clip-path: inset(0 0 0 0);
+  }
+  .draw-in .underline-stroke {
+    animation: draw 1.2s var(--ease-in-out-soft) 0.75s both;
+  }
+  @keyframes draw {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+  [data-split] .mask:has([data-split-keep]) {
+    overflow: visible;
+    clip-path: inset(-0.2em -0.2em -0.35em -0.2em);
+  }
+
   /* Scroll-driven parallax and progress line (progressive enhancement) */
   @supports (animation-timeline: view()) {
     [data-parallax] {
@@ -319,6 +359,10 @@
     }
     [data-parallax],
     [data-scroll-line] {
+      animation: none !important;
+    }
+    .underline-stroke {
+      clip-path: none !important;
       animation: none !important;
     }
     .js [data-reveal],

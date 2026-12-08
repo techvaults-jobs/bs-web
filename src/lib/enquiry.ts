@@ -31,3 +31,18 @@ export const enquirySchema = z.object({
 
 export type EnquiryInput = z.input<typeof enquirySchema>;
 export type Enquiry = z.output<typeof enquirySchema>;
+
+/** Hero quick-booking form: required fields only. */
+export const bookingSchema = z.object({
+  name: z.string().trim().min(2, "Enter your name.").max(200),
+  phone: z
+    .string()
+    .trim()
+    .regex(/^[+()\d\s-]{7,20}$/, "Enter a valid phone number."),
+  email: z.email("Enter a valid email.").trim().max(200),
+  session: z.string().min(1, "Choose a session type."),
+  company_website: z.string().max(0).optional(),
+});
+
+export type BookingInput = z.input<typeof bookingSchema>;
+export type Booking = z.output<typeof bookingSchema>;

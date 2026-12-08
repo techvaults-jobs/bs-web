@@ -6,10 +6,10 @@
  */
 
 import type { StaticImageData } from "next/image";
-import soulSession from "../../public/images/soul-session.jpg";
-import soulCouples from "../../public/images/soul-couples.jpg";
-import southPartnership from "../../public/images/south-partnership.jpg";
-import southTowers from "../../public/images/south-towers.jpg";
+import soulSession from "../../public/images/ng/hero-1.jpg";
+import soulCouples from "../../public/images/ng/hands-lagos.jpg";
+import southPartnership from "../../public/images/ng/hero-2.jpg";
+import southTowers from "../../public/images/ng/portrait-man.jpg";
 
 export const siteUrl =
   process.env.SITE_URL ??
@@ -31,6 +31,7 @@ export const site = {
 };
 
 export const nav = [
+  { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Our Divisions", href: "/#divisions", children: "divisions" as const },
   { label: "Our Approach", href: "/#approach" },
@@ -74,9 +75,9 @@ export const divisions: Division[] = [
       "Healing, growth and resilience are essential to living a fulfilled life.",
     tone: "soul",
     image: soulSession,
-    imageAlt: "Two women in a calm, supportive conversation by a bright window",
+    imageAlt: "Two Nigerian women laughing together in warm conversation",
     secondaryImage: soulCouples,
-    secondaryAlt: "Two people holding hands in reassurance",
+    secondaryAlt: "A Nigerian couple holding hands",
     pillars: [
       {
         title: "Individual support",
@@ -141,9 +142,9 @@ export const divisions: Division[] = [
       "Clear priorities, strong operations and informed decisions are the foundation of sustainable growth.",
     tone: "south",
     image: southPartnership,
-    imageAlt: "Two business partners celebrating an agreement at a desk",
+    imageAlt: "A smiling Nigerian professional couple reviewing work on a laptop",
     secondaryImage: southTowers,
-    secondaryAlt: "Looking up at glass office towers against the sky",
+    secondaryAlt: "A confident, smiling Nigerian professional",
     pillars: [
       {
         title: "Business strategy",
@@ -232,3 +233,68 @@ export const vision =
 
 export const mission =
   "To empower individuals, strengthen organisations and create sustainable value through professional services that promote psychological wellness, personal development, business growth and organisational excellence.";
+
+/** Quick-booking session types (hero form). Grounded in the divisions' published services. */
+export const sessionTypes = [
+  { value: "psychotherapy", label: "Individual therapy (psychotherapy)" },
+  { value: "counselling", label: "Counselling session" },
+  { value: "couples", label: "Couples & relationship therapy" },
+  { value: "grief", label: "Grief & bereavement support" },
+  { value: "breakup", label: "Breakup & emotional recovery" },
+  { value: "confidence", label: "Self-esteem & confidence" },
+  { value: "assessment", label: "Psychological wellness assessment" },
+  { value: "executive", label: "Executive / business consultation" },
+] as const;
+
+export const heroSlides = [
+  {
+    eyebrow: "The Resilient Soul",
+    title: "Healing, Growth &",
+    accent: "Resilience",
+    image: "/images/ng/hero-1.jpg",
+    alt: "Two Nigerian women laughing together over coffee",
+  },
+  {
+    eyebrow: "The Big Sek Group",
+    title: "Building People, Strengthening",
+    accent: "Businesses",
+    image: "/images/ng/hero-2.jpg",
+    alt: "A smiling Nigerian professional couple reviewing work on a laptop",
+  },
+] as const;
+
+/** Home "services" masonry cards. */
+export const homeServices = [
+  {
+    eyebrow: "Therapy",
+    title: "Individual Therapy & Self-Discovery",
+    href: "/the-resilient-soul#services",
+    image: "/images/ng/svc-individual.jpg",
+    alt: "A young Nigerian woman smiling warmly",
+    tone: "light",
+  },
+  {
+    eyebrow: "Counselling",
+    title: "Couples & Relationship Therapy",
+    href: "/the-resilient-soul#services",
+    image: "/images/ng/svc-couples.jpg",
+    alt: "A Nigerian couple in traditional attire smiling together",
+    tone: "teal",
+  },
+  {
+    eyebrow: "Wellness",
+    title: "Building Your Self-Esteem & Confidence",
+    href: "/the-resilient-soul#services",
+    image: "/images/ng/svc-confidence.jpg",
+    alt: "A Nigerian woman with headphones smiling at her desk",
+    tone: "teal",
+  },
+  {
+    eyebrow: "Southbridge",
+    title: "Executive Consulting & Strategy",
+    href: "/southbridge-consulting",
+    image: "/images/ng/svc-executive.jpg",
+    alt: "A smiling Nigerian professional working on a laptop",
+    tone: "light",
+  },
+] as const;
