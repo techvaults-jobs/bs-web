@@ -1,0 +1,233 @@
+# Techvaults Website Design Standard
+### Applied to: The Big Sek Group (December 2026)
+
+> **Research. Rethink. Remake.** Each client site should look like the client, and every one of them should show the same Techvaults discipline.
+
+---
+
+## 0. Research scope: what was inspected and what was not
+
+| Source | How it was inspected | Limits |
+|---|---|---|
+| interstatesecurities.com | Live HTML + inline CSS fetched; headings, nav, colours, fonts extracted | No visual or mobile inspection |
+| remiandlara.org | Same | Same |
+| sahcoplc.com | Same | Same; homepage exposes few semantic headings |
+| sifaxgroup.com | Same | Same |
+| honbarakah.vercel.app | Live HTML + compiled CSS bundle (design tokens, fonts, easing) | No visual or mobile inspection |
+| techvaults.com | Homepage HTML only | `/projects/` and `/portfolio/` were **not** inspected |
+| ThemeForest | Search results only (therapy/counselling and corporate/holding categories) | Individual theme demos, code quality and licences **not** reviewed |
+| Big Sek corporate profile (.pptx) | Full text, brand colours and fonts extracted from slide XML | Slides were not rendered visually; the deck thumbnail is blank |
+
+The five client sites were audited from source, not from rendered screenshots. Findings about responsive behaviour on those sites are therefore not claimed.
+
+---
+
+## 1. Reference audit summary
+
+| Site | Stack | Type | Palette | Structure highlights |
+|---|---|---|---|---|
+| Interstate Securities | WordPress + Elementor | Cabin, Roboto, Poppins, Glacial Indifference | Deep red `#900000`, navy `#181B31` | Promise-led hero → services → mission/vision → testimonials → consultation CTA → "Group Companies" footer |
+| Remi & Lara Foundation | WordPress + Elementor | Spartan, Inter, Roboto | Red `#BC0004` on white | Legacy statement → focus areas → causes → stories → team; 105 sections, so very long |
+| SAHCO Plc | WordPress (STM theme) | Montserrat, Titillium Web, Open Sans | Orange `#DF7024`, charcoal `#292929` | Services, certifications, press releases |
+| SIFAX Group | WordPress + Elementor | Poppins, Montserrat, Roboto | Orange `#E17226`, charcoal `#232323` | Conglomerate: businesses grid, "3 decades" stat, chairman, sustainability, events and media |
+| Hon. Barakah (newest) | **Next.js + Tailwind v4 + shadcn tokens** | **IBM Plex Serif + Red Hat Display** | Deep green `#095C34`, gold `#EAB444`, warm ivory `#F8F7F2` | Editorial statements ("Not promises. Results."), mega-menu with descriptions, priorities, timeline, news, CTA |
+
+---
+
+## 2. Techvaults design DNA
+
+### A. Established patterns (recur across our work)
+1. **A dark anchor colour plus one confident brand accent.** Navy or charcoal paired with red, orange, green or gold.
+2. **Statement-led heroes.** One big promise line and a clear primary CTA.
+3. **A corporate narrative order:** promise → about → services or businesses → mission and vision → proof (stats, news, testimonials) → consultation CTA → rich footer.
+4. **Mission and vision as a standalone pair.**
+5. **Group or portfolio awareness.** Group companies appear in footers or grids (Interstate, SIFAX).
+6. **A closing conversion band** ("Request a free consultation", "Begin your investment journey").
+7. **A multi-column footer** with explore links, companies and contact details.
+
+### B. Strong practices to make standard (strongest in honbarakah)
+1. Next.js + Tailwind with **design tokens** instead of page-builder styling.
+2. **A serif display face with a humanist sans for text.** The pairing reads as editorial and premium.
+3. **Warm off-white surfaces** (ivory or sand) rather than pure white.
+4. **Mega-menus with one-line descriptions** for multi-business clients.
+5. **Short, declarative section titles** that carry meaning on their own.
+6. A single easing curve, `cubic-bezier(.22,1,.36,1)`, used everywhere.
+
+### C. Patterns not to carry forward
+- **Font sprawl.** The WordPress builds load 4–9 families, including every weight from 100 to 900. Rule: a maximum of 2 families and only the weights actually used.
+- **Template residue.** Interstate still shows placeholder blog titles ("How design teams level up", accounting quotes), and Remi & Lara shows ₦30k/₦100k placeholders repeated six times. Rule: no section ships with demo content.
+- **Duplicated sections.** SIFAX repeats "Our Services" and "3 Decades"; Remi & Lara has 105 `<section>`s. Rule: every section must have one clear purpose.
+- **Shouting headings.** All-caps H2s ("OUR SERVICES", "EVENTS UPDATE") reduce readability. Rule: sentence case, with uppercase reserved for small eyebrows.
+- **Page-builder weight.** Elementor markup is 400–540 KB of HTML. Rule: static or pre-rendered pages and optimised images.
+
+### D. Client-specific choices (do not impose on other clients)
+- SIFAX and SAHCO orange, Interstate and Remi & Lara red, and Barakah green are each client's own brand equity.
+- Campaign devices (ward maps, election countdowns) belong to political clients only.
+- Donation progress bars belong to foundations only.
+
+---
+
+## 3. The standard
+
+### Typography
+- **Families:** at most 2, a display face and a text face, chosen by industry and personality. Load them with `next/font` (self-hosted, `display: swap`).
+- **Big Sek choice:** **Newsreader** (display; variable, optical sizes, a true italic for emphasis) with **Manrope** (text and UI; humanist geometric sans, highly legible at small sizes).
+- **Fluid scale** (clamp, 360 → 1440px):
+
+| Token | Size (mobile → desktop) | Line height | Use |
+|---|---|---|---|
+| `display` | 44 → 92px | 1.02 | Home and division hero H1 |
+| `h1` | 40 → 72px | 1.05 | Interior page H1 |
+| `h2` | 32 → 52px | 1.10 | Section titles |
+| `h3` | 22 → 30px | 1.25 | Card titles, values |
+| `h4` | 17 → 20px (sans, semibold) | 1.40 | Sub-heads, steps |
+| `lead` | 18 → 21px | 1.60 | Intros |
+| `body` | 16 → 17px | 1.70 | Paragraphs |
+| `eyebrow` | 12px, uppercase, 0.16em tracking | 1.40 | Section labels |
+
+- Serif headings at weight 400; the italic serif is reserved for one emphasised word per heading.
+- Text width capped at about 65–75 characters (`max-w-xl` to `max-w-3xl`).
+- `text-wrap: balance` on headings and `pretty` on paragraphs.
+
+### Colour
+- Derive the palette from the **client's own assets**, never from Techvaults' brand.
+- Each palette defines an anchor (ink), surfaces (ivory, sand, white), a line colour, a muted text colour, one accent, and, for groups, one tint per sub-brand.
+- Every text pairing is checked against **WCAG AA (4.5:1)**. Big Sek's results:
+
+| Pair | Ratio |
+|---|---|
+| Ink `#181F30` on Ivory `#FAF8F4` | 15.5 |
+| Muted `#5B606C` on Ivory | 5.94 |
+| Gold-ink `#7D6234` on Ivory | 5.40 |
+| Soul-ink `#6B5482` on Ivory | 6.16 |
+| South-ink `#3B6364` on Ivory | 6.28 |
+| Gold `#B99760` on Ink | 5.99 |
+
+- The decorative brand colours (gold `#B99760`, lavender `#A98EC1`, teal `#4C7B7C`) appear as text only on navy. On light surfaces they are used for fills, rules and dots.
+- **Dark sections** (ink background) are used no more than twice per page, to set rhythm (philosophy, values, CTA).
+
+### Spacing and layout
+- **8-point system.** Section padding is 72 / 96 / 128px (mobile / tablet / desktop) through the `section-y` utility.
+- **Container:** max 1280px; gutters of 20 / 32 / 40px.
+- **Grid:** 12 columns on desktop. The editorial default is a 7/5 or 5/7 split, with the label column left and content right.
+- **Breakpoints:** Tailwind defaults (`sm` 640, `md` 768, `lg` 1024, `xl` 1280). Layouts change at `lg`, not just shrink.
+- **Image ratios:** 4:5 for portrait heroes, 4:3 or 16:10 for cards, 1:1 for feature images. Corner radii are 24–32px on media and 16–24px on cards.
+
+### Components (built in `src/components`)
+| Component | Rules |
+|---|---|
+| Header | Sticky; blurs on scroll; desktop mega-menu with descriptions; full-screen mobile sheet; skip link; Escape and outside-click close |
+| Button | Pill, at least 48px tall; primary (ink), secondary (outline), light, ghost; arrow nudges on hover |
+| TextLink | Underlined, offset 6px, ↗ icon; colour follows the division tone |
+| Eyebrow | 32px rule plus uppercase label; colour follows the tone |
+| DivisionCard | Image, sector eyebrow, serif title, focus-area chips, CTA; the whole card is one link |
+| Process | Numbered steps (italic serif numerals) in a hairline grid |
+| CTA band | Ink panel with soft radial glows and one routed enquiry per division |
+| Contact form | Labelled fields, inline errors with `aria-invalid` and `aria-describedby`, focus moves to the first error, honeypot, success state |
+| Footer | Ink-950; brand statement, three link columns, contact details shown as "To be confirmed" until supplied |
+| GroupStructure | Parent → divisions diagram (after deck slide 3); horizontal connectors on desktop, vertical stack on mobile |
+| Faq | Native `<details>`/`<summary>` accordion: keyboard and screen-reader support with no JS; first item open; answers use only facts from the deck |
+| Safety note | The wellness division carries a "not an emergency service" note on its page and on the contact page |
+| Brand assets | `icon.svg` monogram, generated Apple touch icon, generated 1200×630 social-share image in the brand fonts |
+
+### Interaction and motion
+- **Duration:** 300ms for UI state and 700–800ms for reveals. **Easing:** `cubic-bezier(.22,1,.36,1)` only.
+- **Reveal:** fade plus 24px rise, once per element. Content is hidden **only after JS confirms it is running** (a `.js` class on `<html>`), so pages never render blank. **Hero content is never animated**: an above-the-fold fade delayed LCP by about 3s in testing.
+- **Reduced motion:** reveals and transitions are disabled and content shows immediately.
+- **Focus:** a 2px gold outline with a 3px offset on every interactive element.
+
+### Accessibility (WCAG 2.2 AA)
+Semantic landmarks, a skip link, one H1 per page, logical heading order, AA contrast, touch targets of at least 44px, `aria-expanded` and `aria-controls` on menus, visible focus, labelled form controls, and alt text describing each image's content. Decorative elements carry `aria-hidden`.
+
+### Performance
+All pages are prerendered as static HTML. Images use `next/image` with responsive `sizes` and blur placeholders. Hero images use `preload` + `fetchPriority="high"` (`priority` is deprecated in Next 16). Source JPEGs are capped at 1600px. Fonts are self-hosted and **pinned to the weights in use**: pinning Newsreader to 400 cut font payload from 144KB to 71KB. No animation library (CSS plus IntersectionObserver). Also shipped: `sitemap.xml`, `robots.txt`, and Organization JSON-LD listing both divisions.
+
+**Lighthouse (mobile, throttled), local production build:**
+
+| Page | Perf | A11y | Best practices | SEO | LCP | CLS |
+|---|---|---|---|---|---|---|
+| Home | 94 | 100 | 100 | 100 | 3.0s | 0 |
+| About | 96 | 100 | 100 | 100 | 2.8s | 0 |
+| The Resilient Soul | 96 | 100 | 100 | 100 | 2.8s | 0 |
+| Contact | 98 | 100 | 100 | 100 | 2.4s | 0 |
+
+---
+
+## 4. Theme and inspiration shortlist
+
+| Reference | What we took | What we left |
+|---|---|---|
+| Therapy/counselling templates (e.g. *Healingy* Next.js, *Psylo*, found via ThemeForest search) | Calm tinted surfaces, compassionate imagery, a "first step" CTA, numbered service areas | Stock pastel overload, booking widgets, testimonial carousels with no real testimonials |
+| Corporate holding-group templates (e.g. *BLO*, *Sitecore*, Nicepage holding layouts) | Parent-and-subsidiary architecture, division cards, values and governance sections | Investor-relations and news modules (no content exists yet) |
+| honbarakah.vercel.app (our own work) | Serif + sans pairing, ivory surfaces, mega-menu with descriptions, easing curve, token architecture | Campaign green and gold, political devices |
+
+Note: theme licences and code quality were not reviewed. We extracted patterns, not code.
+
+---
+
+## 5. The Big Sek Group: brand and business analysis
+
+- **Business:** a parent group (founder and owner: Babatola Sekinat Moromoke) with two divisions:
+  - **The Resilient Soul:** behavioural health and psychological wellness, for individuals and couples.
+  - **Southbridge Consulting:** executive consulting and strategic advisory. The deck lists its services as *proposed*, and the site labels them that way.
+- **Architecture decision:** a **corporate group architecture** with a strong parent identity and one dedicated page per division. Each division has its own tonal colour (lavender for Soul, teal for Southbridge) inside a shared navy, gold and ivory system.
+- **Personality:** calm, trustworthy, discreet, professional, warm. Confidentiality is a core value and recurs throughout the UI.
+- **Conversion goals:** routed enquiries (personal support vs business need vs general). Division CTAs deep-link with `?enquiry=` to preselect the form.
+- **Brand assets in the deck:** navy `#181F30`, lavender `#A98EC1`, gold `#B99760`, ivory `#FAF8F4`, teal `#4C7B7C`, lilac `#E6E1E9`, grey `#70707A`; Aptos typeface.
+
+### Missing information (needed from the client)
+- [ ] Official logo or monogram (a typographic placeholder is in use)
+- [ ] Founder portrait (a styled monogram panel is in use; no stock photo stands in for her)
+- [ ] Official email, telephone, social handles, domain
+- [ ] Office location(s) and whether either division operates internationally today
+- [ ] Credentials or licensing for The Resilient Soul's clinicians (important for trust and for regulatory wording)
+- [ ] Whether Southbridge's "proposed" services are now live
+- [ ] Testimonials, case studies or partner logos (none are invented)
+- [ ] An enquiry delivery destination (set `ENQUIRY_WEBHOOK_URL`)
+- [ ] Privacy policy, plus a safeguarding or crisis-support statement for The Resilient Soul
+
+---
+
+## 6. Three design directions
+
+| | **A: Corporate Elegance** | **B: Modern Editorial** ✅ | **C: Premium Industry Experience** |
+|---|---|---|---|
+| Rationale | Quiet, institutional, timeless; reads like a private bank | Large serif typography, generous whitespace and warm photography; reads like a considered publication | Two near-separate microsites with heavy sector storytelling |
+| Type | Manrope only, tight tracking | Newsreader display + Manrope text | Division-specific display faces |
+| Colour | Navy and white, gold hairlines | Ivory base, navy anchors, gold accent, lavender and teal division tints | Full lavender world vs full teal world |
+| Hero | Centred headline over a navy band | Split: oversized serif statement + tall portrait + floating "two brands" card | Full-bleed video or image per division |
+| Navigation | Flat links | Mega-menu with division descriptions | Division switcher in the header |
+| Risk | Can feel cold for a wellness brand | Needs real photography over time | Weakens the parent brand and doubles the content needed |
+
+**Recommendation: B, Modern Editorial.** It is the only direction that holds both divisions at once: warm enough for therapy and composed enough for executive advisory. It also continues the strongest current Techvaults work (honbarakah) without copying its identity, and it works with the content the client actually has today.
+
+---
+
+## 7. Sitemap
+
+```
+/                         Home — hero, group overview, divisions, philosophy, approach, leadership + audience, CTA
+/about                    Overview, founder, vision & mission, values, commitment, CTA
+/the-resilient-soul       Division hero, focus areas, services, philosophy, approach, CTA + sibling
+/southbridge-consulting   Same template, teal tone, "proposed service areas"
+/contact                  Routed enquiry form, direct contact, divisions, confidentiality note
+/api/enquiry              POST endpoint (forwards to ENQUIRY_WEBHOOK_URL if set)
+```
+
+---
+
+## 8. Quality review checklist
+
+- [x] Visual hierarchy: one display or H1 per page; sections alternate ivory, sand and ink for rhythm
+- [x] Brand fit: palette taken from the client's deck; division tones from the same deck
+- [x] Type scale fluid at every width; at most 2 families
+- [x] Contrast: all text pairs ≥ 4.5:1 (table above)
+- [x] No horizontal overflow at 390 / 834 / 1440px (measured with Playwright)
+- [x] Mobile menu, mega-menu, enquiry preselect, validation, focus management and submission tested
+- [x] Reduced motion honoured; no blank pages without JS
+- [x] Lint and type-check clean; all pages statically prerendered
+- [x] No invented facts: placeholders shown as "To be confirmed"
+- [x] Lighthouse accessibility 100 on all pages; performance 94–98
+- [x] Mobile menu fixed: `backdrop-filter` on the sticky header had collapsed the fixed-position menu (it creates a containing block). Rule: never blur a parent of a fixed overlay
+- [ ] Replace stock imagery with commissioned photography when available
+- [ ] Add analytics and a privacy policy before launch
