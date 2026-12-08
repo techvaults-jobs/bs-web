@@ -176,15 +176,16 @@ Note: theme licences and code quality were not reviewed. We extracted patterns, 
 - **Brand assets in the deck:** navy `#181F30`, lavender `#A98EC1`, gold `#B99760`, ivory `#FAF8F4`, teal `#4C7B7C`, lilac `#E6E1E9`, grey `#70707A`; Aptos typeface.
 
 ### Missing information (needed from the client)
-- [ ] Official logo or monogram (a typographic placeholder is in use)
+- [ ] Approval of the proposed "Rise" logo (or a supplied official logo)
 - [ ] Founder portrait (a styled monogram panel is in use; no stock photo stands in for her)
 - [ ] Official email, telephone, social handles, domain
 - [ ] Office location(s) and whether either division operates internationally today
 - [ ] Credentials or licensing for The Resilient Soul's clinicians (important for trust and for regulatory wording)
 - [ ] Whether Southbridge's "proposed" services are now live
 - [ ] Testimonials, case studies or partner logos (none are invented)
-- [ ] An enquiry delivery destination (set `ENQUIRY_WEBHOOK_URL`)
-- [ ] Privacy policy, plus a safeguarding or crisis-support statement for The Resilient Soul
+- [ ] An enquiry inbox (set `RESEND_API_KEY` + `ENQUIRY_TO_EMAIL`, or `ENQUIRY_WEBHOOK_URL`)
+- [ ] Legal review of the privacy notice for the client's jurisdiction
+- [ ] Local emergency or crisis-line numbers to add to the safety note (a privacy notice and a generic safety note are already in place)
 
 ---
 
@@ -203,6 +204,14 @@ Note: theme licences and code quality were not reviewed. We extracted patterns, 
 
 ---
 
+## 6b. Logo system: "Rise"
+
+- **Idea:** the individual (circle) rising from the bridge (two arches). It condenses "Building people. Strengthening businesses." and the Group's philosophy that strong individuals build strong organisations.
+- **System:** one geometry, recoloured per brand. Group: gold person, ink arches. The Resilient Soul: lavender person (the individual leads). Southbridge: teal arches (the bridge leads).
+- **Construction:** 64-unit grid; circle r 6.5; arches r 22.75 and 11.75, stroke 4.5. Wordmark set in Newsreader with a tracked Manrope descriptor, outlined to paths in the exported files.
+- **Files:** `public/brand/*` (SVG and PNG, standard and reverse), preview at `/brand`. Concepts A (Seal) and C (Keystone) are kept in `docs/brand/logo-concepts.png`.
+- **Status:** a working identity designed by Techvaults. Client approval is pending; a specialist designer can refine the drawing without changing the system.
+
 ## 7. Sitemap
 
 ```
@@ -211,6 +220,8 @@ Note: theme licences and code quality were not reviewed. We extracted patterns, 
 /the-resilient-soul       Division hero, focus areas, services, philosophy, approach, CTA + sibling
 /southbridge-consulting   Same template, teal tone, "proposed service areas"
 /contact                  Routed enquiry form, direct contact, divisions, confidentiality note
+/privacy                  Privacy notice reflecting actual data handling (review before launch)
+/brand                    Logo system, colours, type, downloads (noindex)
 /api/enquiry              POST endpoint (forwards to ENQUIRY_WEBHOOK_URL if set)
 ```
 

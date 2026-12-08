@@ -21,6 +21,8 @@ export const site = {
   description:
     "The Big Sek Group is a diversified business group delivering professional services across behavioural health, psychological wellness, executive consulting and strategic business advisory.",
   founder: "Babatola Sekinat Moromoke",
+  /** Set to an imported portrait (e.g. `import p from "../../public/images/founder.jpg"`) once supplied. */
+  founderPortrait: null as StaticImageData | null,
   contact: {
     email: null as string | null,
     phone: null as string | null,

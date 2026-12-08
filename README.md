@@ -24,12 +24,22 @@ Design tokens (colours, fluid type scale, easing) are in `src/app/globals.css`.
 
 | Variable | Purpose |
 |---|---|
-| `ENQUIRY_WEBHOOK_URL` | Optional. Contact-form submissions are POSTed here as JSON (Zapier, Make, Slack or an email service). Without it, enquiries are only written to the server log. |
+| `RESEND_API_KEY` + `ENQUIRY_TO_EMAIL` | Email each enquiry via [Resend](https://resend.com). `ENQUIRY_TO_EMAIL` accepts a comma-separated list. |
+| `ENQUIRY_FROM_EMAIL` | Optional sender, e.g. `The Big Sek Group <enquiries@thebigsekgroup.com>`. Must be on a domain verified in Resend; the default `onboarding@resend.dev` only delivers to the Resend account owner. |
+| `ENQUIRY_WEBHOOK_URL` | Optional. Enquiries are also POSTed here as JSON (Zapier, Make, Slack). |
 | `SITE_URL` | Optional. Canonical URL for metadata. Falls back to `RAILWAY_PUBLIC_DOMAIN`. |
+
+All enquiries are also written to the server log. If a delivery channel is configured but every channel fails, the visitor sees an error and can retry.
 
 ## Deploy (Railway)
 
 Railway detects Next.js and runs `npm run build` then `npm start`. `next start` binds to Railway's `PORT` automatically.
+
+## Brand
+
+The "Rise" logo system (group + both divisions, SVG and PNG, standard and reverse) is in `public/brand/` and previewed at `/brand` (not indexed). The `Mark` component in `src/components/logo.tsx` renders the symbol inline. The rejected concepts are in `docs/brand/logo-concepts.png`.
+
+To add the founder's portrait, import it in `src/lib/site.ts` and set `founderPortrait`.
 
 ## Images
 

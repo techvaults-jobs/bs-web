@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Menu, X, ArrowRight } from "lucide-react";
 import clsx from "clsx";
-import { Logo } from "./logo";
+import { Logo, Mark } from "./logo";
 import { divisions, nav } from "@/lib/site";
 import { tones } from "./ui";
 
@@ -123,7 +123,10 @@ export function Header() {
                             d.tone === "soul" ? "hover:bg-soul-soft" : "hover:bg-south-soft",
                           )}
                         >
-                          <span className={clsx("eyebrow", tones[d.tone].ink)}>Division {d.index}</span>
+                          <span className="flex items-center gap-2.5">
+                            <Mark tone={d.tone} className="size-6" />
+                            <span className={clsx("eyebrow", tones[d.tone].ink)}>Division {d.index}</span>
+                          </span>
                           <span className="mt-2 block font-serif text-[1.375rem] leading-tight text-ink">
                             {d.name}
                           </span>
@@ -191,9 +194,12 @@ export function Header() {
             </li>
             {divisions.map((d) => (
               <li key={d.slug}>
-                <Link href={`/${d.slug}`} className="flex min-h-16 flex-col justify-center py-3">
-                  <span className="font-serif text-[1.75rem] leading-tight">{d.name}</span>
-                  <span className={clsx("text-sm", tones[d.tone].ink)}>{d.sector}</span>
+                <Link href={`/${d.slug}`} className="flex min-h-16 items-center gap-4 py-3">
+                  <Mark tone={d.tone} className="size-8" />
+                  <span className="flex flex-col">
+                    <span className="font-serif text-[1.75rem] leading-tight">{d.name}</span>
+                    <span className={clsx("text-sm", tones[d.tone].ink)}>{d.sector}</span>
+                  </span>
                 </Link>
               </li>
             ))}

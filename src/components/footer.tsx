@@ -60,7 +60,10 @@ export function Footer() {
 
         <div className="flex flex-col gap-3 pt-8 text-sm text-ivory/60 md:flex-row md:items-center md:justify-between">
           <p>© <Year /> {site.name}. Founded by {site.founder}.</p>
-          <p>The Resilient Soul · Southbridge Consulting</p>
+          <p className="flex flex-wrap gap-x-6 gap-y-2">
+            <span>The Resilient Soul · Southbridge Consulting</span>
+            <Link className="hover:text-ivory" href="/privacy">Privacy notice</Link>
+          </p>
         </div>
       </div>
     </footer>

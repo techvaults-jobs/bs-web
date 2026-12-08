@@ -133,7 +133,12 @@ export function ContactForm() {
       </div>
 
       <p className="mt-6 text-sm text-muted">
-        Please avoid sharing sensitive personal or medical details here. We will arrange a private conversation.
+        Please avoid sharing sensitive personal or medical details here. We will arrange a private conversation. See
+        our{" "}
+        <a href="/privacy" className="underline underline-offset-4 hover:text-ink">
+          privacy notice
+        </a>
+        .
       </p>
 
       {status === "error" && (

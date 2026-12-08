@@ -82,7 +82,18 @@ export default function AboutPage() {
       <section id="founder" className="section-y bg-sand">
         <div className="container-page grid gap-12 lg:grid-cols-12 lg:gap-20">
           <Reveal className="lg:col-span-5">
-            {/* Placeholder until the client supplies an official portrait */}
+            {site.founderPortrait ? (
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-sand">
+                <Image
+                  src={site.founderPortrait}
+                  alt={`Portrait of ${site.founder}`}
+                  fill
+                  placeholder="blur"
+                  sizes="(min-width: 1024px) 32rem, 100vw"
+                  className="object-cover"
+                />
+              </div>
+            ) : (
             <div className="relative flex aspect-[4/5] flex-col justify-between overflow-hidden rounded-[2rem] bg-ink p-8 text-ivory md:p-10">
               <div
                 aria-hidden
@@ -96,6 +107,7 @@ export default function AboutPage() {
                 <p className="mt-6 font-serif text-[1.75rem] leading-tight">{site.founder}</p>
               </div>
             </div>
+            )}
           </Reveal>
           <Reveal delay={0.1} className="flex flex-col justify-center lg:col-span-7">
             <SectionHeading eyebrow="Our founder" title={site.founder} />
