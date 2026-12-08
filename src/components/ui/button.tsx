@@ -8,8 +8,8 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        /* Template primary: deep teal pill */
-        default: "bg-teal text-white hover:bg-teal-deep",
+        /* Template primary pill: brand navy */
+        default: "bg-ink text-white hover:bg-ink-950",
         dark: "bg-ink text-white hover:bg-ink-800",
         outline: "border border-current/60 bg-transparent text-ink hover:border-ink hover:bg-ink hover:text-white",
         light: "bg-white text-ink hover:bg-gold-soft",

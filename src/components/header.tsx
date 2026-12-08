@@ -21,7 +21,7 @@ import {
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
 
 /**
- * Template header: teal top bar + transparent navigation over the dark hero.
+ * Template header: navy top bar + transparent navigation over the dark hero.
  * After scrolling, a solid white bar slides in (as in the Lycka layout).
  */
 export function Header() {
@@ -144,7 +144,7 @@ export function Header() {
 
       {/* Over-hero header (scrolls with the page) */}
       <header className="absolute inset-x-0 top-0 z-50" inert={solid}>
-        <div className="hidden bg-teal text-[0.8125rem] text-white md:block">
+        <div className="hidden bg-ink-950 text-[0.8125rem] text-white md:block">
           <div className="container-page flex h-9 items-center justify-between gap-6">
             <ul className="flex items-center gap-6">
               <li className="flex items-center gap-2">

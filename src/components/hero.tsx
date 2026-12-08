@@ -30,7 +30,7 @@ const SLIDE_MS = 7000;
 const cards = [
   { title: "Psychotherapy", icon: RiServiceLine, href: "/the-resilient-soul#services" },
   { title: "Counselling", icon: RiSunLine, href: "/the-resilient-soul#services" },
-  { title: "Book a Session", icon: RiCalendarLine, href: "#quick-booking", teal: true },
+  { title: "Book a Session", icon: RiCalendarLine, href: "#quick-booking", accent: true },
 ] as const;
 
 /** Home hero (template layout): photo slider, headline, three service cards and a quick-booking bar. */
@@ -120,18 +120,24 @@ export function Hero() {
         {/* Three template cards (titles + icons) */}
         <ul className="mt-12 grid animate-fade overflow-hidden rounded-[1.25rem] [animation-delay:450ms] sm:grid-cols-3 md:mt-16">
           {cards.map(({ title, icon: Icon, href, ...c }) => (
-            <li key={title} className={cn("teal" in c ? "bg-teal" : "bg-[#262c3b]/75 backdrop-blur-md", "group")}>
+            <li key={title} className={cn("accent" in c ? "bg-gold text-ink" : "bg-[#262c3b]/75 backdrop-blur-md", "group")}>
               <Link
                 href={href}
-                className="flex h-full items-center justify-between gap-4 px-7 py-7 transition-colors duration-500 hover:bg-white/[0.06] md:px-9 md:py-9"
+                className={cn(
+                  "flex h-full items-center justify-between gap-4 px-7 py-7 transition-colors duration-500 md:px-9 md:py-9",
+                  "accent" in c ? "hover:bg-[#c9a873]" : "hover:bg-white/[0.06]",
+                )}
               >
                 <span className="flex items-center gap-4">
-                  <Icon aria-hidden className="size-9 shrink-0 text-gold md:size-10" />
+                  <Icon aria-hidden className={cn("size-9 shrink-0 md:size-10", "accent" in c ? "text-ink" : "text-gold")} />
                   <span className="font-serif text-[1.625rem] leading-none md:text-[2rem]">{title}</span>
                 </span>
                 <RiArrowRightUpLine
                   aria-hidden
-                  className="size-5 shrink-0 text-white/50 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white"
+                  className={cn(
+                    "size-5 shrink-0 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5",
+                    "accent" in c ? "text-ink/60 group-hover:text-ink" : "text-white/50 group-hover:text-white",
+                  )}
                 />
               </Link>
             </li>

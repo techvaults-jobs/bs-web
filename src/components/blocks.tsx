@@ -58,7 +58,7 @@ export function TornEdge({
       viewBox="0 0 1440 80"
       preserveAspectRatio="none"
       className={cn(
-        "pointer-events-none absolute inset-x-0 -top-[clamp(1.75rem,4vw,3.75rem)] z-10 h-[clamp(1.75rem,4vw,3.75rem)] w-full",
+        "pointer-events-none absolute inset-x-0 -top-[clamp(1.75rem,4vw,3.75rem)] z-10 h-[calc(clamp(1.75rem,4vw,3.75rem)+1px)] w-full",
         flip && "-scale-x-100",
         className,
       )}

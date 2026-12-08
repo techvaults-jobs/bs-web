@@ -165,8 +165,8 @@ export function DivisionPage({ division }: { division: Division }) {
       </section>
 
       {/* Philosophy */}
-      <section className="relative overflow-x-clip bg-teal text-white">
-        <TornEdge className="text-teal" variant={1} />
+      <section className={cn("relative overflow-x-clip text-white", isSoul ? "bg-soul-ink" : "bg-south-ink")}>
+        <TornEdge className={isSoul ? "text-soul-ink" : "text-south-ink"} variant={1} />
         <div
           aria-hidden
           className={cn(

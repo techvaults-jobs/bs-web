@@ -11,11 +11,11 @@ async function Year() {
 
 const pending = <span className="text-white/80">To be confirmed</span>;
 
-/** Template footer: teal panel with torn top edge, large serif links and a darker bottom bar. */
+/** Template footer: navy panel with torn top edge, large serif links and a darker bottom bar. */
 export function Footer() {
   return (
-    <footer className="relative bg-teal text-white">
-      <TornEdge className="text-teal" variant={2} />
+    <footer className="relative bg-ink text-white">
+      <TornEdge className="text-ink" variant={2} />
       <div className="container-page grid gap-14 pb-16 pt-16 md:pt-20 lg:grid-cols-12 lg:gap-10 lg:pb-20">
         <div className="lg:col-span-4">
           <LogoStacked dark className="w-48 md:w-56" />
@@ -85,7 +85,7 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="bg-teal-deep">
+      <div className="bg-ink-950">
         <div className="container-page flex flex-col gap-3 py-6 text-sm text-white/70 sm:flex-row sm:items-center sm:divide-x sm:divide-white/20">
           <p className="sm:pr-5">
             © <Year /> {site.name}

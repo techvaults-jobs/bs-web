@@ -36,11 +36,10 @@
 
   --color-danger: #a4262c;
 
-  /* Template roles (Lycka "Trendy" layout) mapped onto the brand */
-  --color-teal: #285758; /* template teal → deepened brand teal */
-  --color-teal-deep: #1f4647;
-  --color-teal-soft: #dfe9e8;
-  --color-gold-light: #e2cba0; /* gold for small text on teal/navy */
+  /* Lycka layout roles use the Big Sek deck palette: navy (ink) is the main colour,
+     gold the accent; lavender and teal are the division colours. */
+  --color-ink-soft: #e4e6ec;
+  --color-gold-light: #f0e2c6; /* gold for small text on navy / lavender / teal (AA) */
 
   /* Fluid type scale — 360px → 1440px viewports */
   /* Template scale: hero 85px, section 56px, card 23–30px (Castoro 400) */
@@ -140,7 +139,7 @@
   --card-foreground: var(--color-ink);
   --popover: #ffffff;
   --popover-foreground: var(--color-ink);
-  --primary: var(--color-teal);
+  --primary: var(--color-ink);
   --primary-foreground: #ffffff;
   --secondary: var(--color-sand);
   /* surfaces follow the template: white + light sand sections */

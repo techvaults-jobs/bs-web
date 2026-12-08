@@ -71,19 +71,19 @@ export function ValuesCarousel() {
                     <span
                       className={cn(
                         "grid size-24 shrink-0 place-items-center rounded-full md:size-28",
-                        gold ? "bg-gold-soft text-gold-ink" : "bg-teal-soft text-teal",
+                        gold ? "bg-gold-soft text-gold-ink" : "bg-ink-soft text-ink",
                       )}
                     >
                       <Icon aria-hidden className="size-10 md:size-12" />
                     </span>
                     <div>
-                      <p className={cn("eyebrow text-[0.8125rem]!", gold ? "text-gold-ink" : "text-teal")}>
+                      <p className={cn("eyebrow text-[0.8125rem]!", gold ? "text-gold-ink" : "text-ink")}>
                         Value {String(i + 1).padStart(2, "0")}
                       </p>
                       <h3 className="mt-1 font-serif text-[1.875rem] leading-tight">{v.title}</h3>
                     </div>
                   </div>
-                  <svg aria-hidden viewBox="0 0 460 8" preserveAspectRatio="none" className={cn("mt-6 h-1.5 w-full", gold ? "text-gold" : "text-teal")}>
+                  <svg aria-hidden viewBox="0 0 460 8" preserveAspectRatio="none" className={cn("mt-6 h-1.5 w-full", gold ? "text-gold" : "text-ink")}>
                     <path d="M1 5.2C80 2.4 190 1.6 300 2.2c58 .3 110 1.2 158 2.4.8 0 1.3.6 1.3 1.3 0 .7-.6 1.2-1.3 1.2C410 6 357 5.4 300 5.2 190 4.8 82 5.4 1.8 7.4.8 7.4 0 6.7 0 6c0-.4.4-.8 1-.8Z" fill="currentColor" />
                   </svg>
                   <p className="mt-7 font-serif text-[1.5rem] leading-snug text-ink">{v.body}</p>

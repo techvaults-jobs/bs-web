@@ -11,7 +11,7 @@ export default function Home() {
     <>
       <Hero />
       <ServicesShowcase />
-      <DivisionFeature division={soul} variant="teal" />
+      <DivisionFeature division={soul} variant="soul" />
       <ProcessSection />
       <DivisionFeature division={south} variant="sand" />
       <CtaBand />

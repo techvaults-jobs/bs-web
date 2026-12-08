@@ -279,7 +279,7 @@ export const homeServices = [
     href: "/the-resilient-soul#services",
     image: "/images/ng/svc-couples.jpg",
     alt: "A Nigerian couple in traditional attire smiling together",
-    tone: "teal",
+    tone: "dark",
   },
   {
     eyebrow: "Wellness",
@@ -287,7 +287,7 @@ export const homeServices = [
     href: "/the-resilient-soul#services",
     image: "/images/ng/svc-confidence.jpg",
     alt: "A Nigerian woman with headphones smiling at her desk",
-    tone: "teal",
+    tone: "dark",
   },
   {
     eyebrow: "Southbridge",

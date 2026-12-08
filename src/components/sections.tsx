@@ -58,13 +58,13 @@ export function ServicesShowcase() {
 }
 
 function ServiceCard({ eyebrow, title, href, image, alt, tone }: (typeof homeServices)[number]) {
-  const teal = tone === "teal";
+  const dark = tone === "dark";
   return (
     <Link
       href={href}
       className={cn(
         "group block overflow-hidden rounded-[1.25rem] transition-[transform,box-shadow] duration-700 ease-out-soft hover:-translate-y-1.5 hover:shadow-[0_30px_60px_-30px_rgba(24,31,48,0.45)]",
-        teal ? "bg-teal text-white" : "bg-white text-ink",
+        dark ? "bg-ink text-white" : "bg-white text-ink",
       )}
     >
       <div className="relative aspect-[17/10] overflow-hidden">
@@ -77,7 +77,7 @@ function ServiceCard({ eyebrow, title, href, image, alt, tone }: (typeof homeSer
         />
       </div>
       <div className="p-7 md:p-8">
-        <p className={cn("eyebrow text-[0.75rem]!", teal ? "text-gold-light" : "text-gold-ink")}>{eyebrow}</p>
+        <p className={cn("eyebrow text-[0.75rem]!", dark ? "text-gold-light" : "text-gold-ink")}>{eyebrow}</p>
         <h3 className="mt-3 font-serif text-[1.4375rem] leading-[1.35]">{title}</h3>
         <span className="mt-6 inline-flex items-center gap-2.5 text-[0.875rem] font-medium">
           Read More
@@ -89,15 +89,15 @@ function ServiceCard({ eyebrow, title, href, image, alt, tone }: (typeof homeSer
 }
 
 /* ─────────────── Division feature (template "Psychotherapy" / "Couples Therapy") ─────────────── */
-export function DivisionFeature({ division, variant }: { division: Division; variant: "teal" | "sand" }) {
-  const teal = variant === "teal";
+export function DivisionFeature({ division, variant }: { division: Division; variant: "soul" | "sand" }) {
+  const soul = variant === "soul";
   const words = division.name.split(" ");
   const accent = words.pop()!;
   return (
-    <section className={cn("relative", teal ? "bg-teal text-white" : "bg-sand text-ink")}>
-      <TornEdge className={teal ? "text-teal" : "text-sand"} variant={teal ? 1 : 0} flip={!teal} />
+    <section className={cn("relative", soul ? "bg-soul-ink text-white" : "bg-sand text-ink")}>
+      <TornEdge className={soul ? "text-soul-ink" : "text-sand"} variant={soul ? 1 : 0} flip={!soul} />
       <div className="container-page section-y grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
-        <Reveal variant="scale" className={cn("lg:col-span-6", !teal && "lg:order-2")}>
+        <Reveal variant="scale" className={cn("lg:col-span-6", !soul && "lg:order-2")}>
           <CirclePhoto
             src={division.slug === "the-resilient-soul" ? "/images/ng/feature-soul.jpg" : "/images/ng/feature-south.jpg"}
             alt={
@@ -105,48 +105,51 @@ export function DivisionFeature({ division, variant }: { division: Division; var
                 ? "A joyful Nigerian woman in a head-wrap, smiling broadly"
                 : "Two Nigerian colleagues smiling while working together"
             }
-            dark={teal}
+            dark={soul}
+            disc={soul ? "bg-[#55416b]" : "bg-south-soft"}
+            dot={soul ? "bg-gold" : "bg-south"}
           />
         </Reveal>
 
         <div className="lg:col-span-6">
           <SectionHeading
-            dark={teal}
-            eyebrow={`Division ${division.index} · ${teal ? "Wellness" : "Advisory"}`}
+            dark={soul}
+            eyebrow={`Division ${division.index} · ${soul ? "Wellness" : "Advisory"}`}
             title={words.join(" ")}
             accent={accent}
           />
           <Reveal delay={0.15}>
-            <p className={cn("mt-7 max-w-xl leading-[1.8]", teal ? "text-white/85" : "text-muted")}>{division.intro}</p>
+            <p className={cn("mt-7 max-w-xl leading-[1.8]", soul ? "text-white/85" : "text-muted")}>{division.intro}</p>
             <CheckList
               className="mt-8"
               columns={2}
-              dark={teal}
-              bold={!teal}
+              dark={soul}
+              bold={!soul}
               items={division.pillars
                 .map((p) => p.title)
-                .concat(teal ? ["Grief & bereavement", "Wellness education"] : ["Leadership support", "Market expansion"])}
+                .concat(soul ? ["Grief & bereavement", "Wellness education"] : ["Leadership support", "Market expansion"])}
             />
             <div className="mt-10 flex flex-wrap items-center gap-4">
               <span
                 className={cn(
                   "inline-flex h-[3.3rem] items-center rounded-full border px-7 text-[0.875rem] font-medium",
-                  teal ? "border-white/70" : "border-ink/60",
+                  soul ? "border-white/70" : "border-ink/60",
                 )}
               >
-                {teal ? "Confidential & personalised" : "Local & international"}
+                {soul ? "Confidential & personalised" : "Local & international"}
               </span>
               <ButtonLink
-                href={teal ? "/#quick-booking" : `/contact?enquiry=${division.slug}`}
-                variant={teal ? "light" : "default"}
+                href={soul ? "/#quick-booking" : `/contact?enquiry=${division.slug}`}
+                variant={soul ? "light" : "default"}
+                className={soul ? undefined : "bg-south-ink hover:bg-[#2f5051]"}
               >
-                {teal ? "Book a Session" : division.ctaLabel}
+                {soul ? "Book a Session" : division.ctaLabel}
               </ButtonLink>
               <Link
                 href={`/${division.slug}`}
                 className={cn(
                   "inline-flex items-center gap-2 text-[0.875rem] font-medium underline-offset-[6px] hover:underline",
-                  teal ? "text-white" : "text-ink",
+                  soul ? "text-white" : "text-ink",
                 )}
               >
                 More about {division.name}
@@ -160,17 +163,29 @@ export function DivisionFeature({ division, variant }: { division: Division; var
 }
 
 /** Photo in an organic circle with a backing disc and hand-drawn scribble (template illustration frame). */
-export function CirclePhoto({ src, alt, dark = false }: { src: string; alt: string; dark?: boolean }) {
+export function CirclePhoto({
+  src,
+  alt,
+  dark = false,
+  disc,
+  dot,
+}: {
+  src: string;
+  alt: string;
+  dark?: boolean;
+  disc?: string;
+  dot?: string;
+}) {
   return (
     <div className="relative mx-auto aspect-square w-full max-w-[34rem]">
-      <div className={cn("absolute inset-[4%] translate-x-[4%] translate-y-[3%] rounded-full", dark ? "bg-teal-deep" : "bg-[#e6dfd3]")} />
+      <div className={cn("absolute inset-[4%] translate-x-[4%] translate-y-[3%] rounded-full", disc ?? (dark ? "bg-ink-950" : "bg-[#e6dfd3]"))} />
       <div className="absolute inset-[4%] overflow-hidden rounded-full">
         <Image src={src} alt={alt} fill sizes="(min-width: 1024px) 34rem, 90vw" className="object-cover object-[50%_25%]" />
       </div>
       <Scribble
         className={cn("absolute -left-[2%] top-0 w-[30%] animate-[float_9s_ease-in-out_infinite]", dark ? "text-white/80" : "text-ink/70")}
       />
-      <span aria-hidden className={cn("absolute bottom-[10%] right-[2%] size-4 rounded-full", dark ? "bg-gold" : "bg-teal")} />
+      <span aria-hidden className={cn("absolute bottom-[10%] right-[2%] size-4 rounded-full", dot ?? (dark ? "bg-gold" : "bg-ink"))} />
     </div>
   );
 }
