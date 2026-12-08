@@ -111,7 +111,7 @@ export function Header() {
 
       <div className="flex items-center gap-2">
         <Button asChild variant="gold" className="hidden h-[3.3rem] px-7 sm:inline-flex">
-          <Link href="/#book">
+          <Link href="/#quick-booking">
             <RiCalendarLine aria-hidden className="size-[1.125rem]" />
             <span aria-hidden className="h-4 w-px bg-ink/30" />
             Book a Session
@@ -220,7 +220,7 @@ export function Header() {
           <div className="mt-auto pt-10">
             <SheetClose asChild>
               <Button asChild variant="gold" size="lg" className="w-full">
-                <Link href="/#book">
+                <Link href="/#quick-booking">
                   <RiCalendarLine aria-hidden />
                   Book a Session
                 </Link>

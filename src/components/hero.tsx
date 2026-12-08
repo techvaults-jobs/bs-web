@@ -5,7 +5,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useLenis } from "lenis/react";
 import {
+  RiArrowDownLine,
   RiArrowRightUpLine,
   RiCalendarLine,
   RiCheckboxCircleLine,
@@ -30,7 +32,7 @@ const SLIDE_MS = 7000;
 const cards = [
   { title: "Psychotherapy", icon: RiServiceLine, href: "/the-resilient-soul#services" },
   { title: "Counselling", icon: RiSunLine, href: "/the-resilient-soul#services" },
-  { title: "Book a Session", icon: RiCalendarLine, href: "#quick-booking", accent: true },
+  { title: "Book a Session", icon: RiCalendarLine, href: "#quick-booking", accent: true }, // toggles the booking form
 ] as const;
 
 /** Home hero (template layout): photo slider, headline, three service cards and a quick-booking bar. */
@@ -44,6 +46,42 @@ export function Hero() {
     setRotated(true);
     setIndex(i);
   };
+  // Quick-booking form is hidden until "Book a Session" is chosen
+  const lenis = useLenis();
+  const [formOpen, setFormOpen] = useState(false);
+  const openForm = (focus: boolean) => {
+    setFormOpen(true);
+    // Wait for the panel to expand, then bring it into view
+    setTimeout(() => {
+      const el = document.getElementById("quick-booking");
+      if (!el) return;
+      if (lenis) lenis.scrollTo(el, { offset: -140 });
+      else el.scrollIntoView({ behavior: "smooth", block: "center" });
+      if (focus) document.getElementById("qb-name")?.focus({ preventScroll: true });
+    }, 450);
+  };
+  // Any "Book a Session" link on the site (/#quick-booking or /#book) opens the form
+  useEffect(() => {
+    const isBookingHash = (h: string) => h === "#quick-booking" || h === "#book";
+    // Arriving from another page via /#quick-booking: open once mounted
+    const initial = isBookingHash(window.location.hash) ? setTimeout(() => openForm(false), 0) : undefined;
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement).closest("a");
+      if (!a) return;
+      const url = new URL(a.href, window.location.href);
+      if (url.pathname === window.location.pathname && isBookingHash(url.hash)) {
+        e.preventDefault();
+        openForm(true);
+      }
+    };
+    document.addEventListener("click", onClick, true);
+    return () => {
+      clearTimeout(initial);
+      document.removeEventListener("click", onClick, true);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lenis]);
+
   // Load later slides only after the first has painted (keeps LCP lean)
   const [loadRest, setLoadRest] = useState(false);
   useEffect(() => {
@@ -121,32 +159,54 @@ export function Hero() {
         <ul className="mt-12 grid animate-fade overflow-hidden rounded-[1.25rem] [animation-delay:450ms] sm:grid-cols-3 md:mt-16">
           {cards.map(({ title, icon: Icon, href, ...c }) => (
             <li key={title} className={cn("accent" in c ? "bg-gold text-ink" : "bg-[#262c3b]/75 backdrop-blur-md", "group")}>
-              <Link
-                href={href}
-                className={cn(
-                  "flex h-full items-center justify-between gap-4 px-7 py-7 transition-colors duration-500 md:px-9 md:py-9",
-                  "accent" in c ? "hover:bg-[#c9a873]" : "hover:bg-white/[0.06]",
-                )}
-              >
-                <span className="flex items-center gap-4">
-                  <Icon aria-hidden className={cn("size-9 shrink-0 md:size-10", "accent" in c ? "text-ink" : "text-gold")} />
-                  <span className="font-serif text-[1.625rem] leading-none md:text-[2rem]">{title}</span>
-                </span>
-                <RiArrowRightUpLine
-                  aria-hidden
-                  className={cn(
-                    "size-5 shrink-0 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5",
-                    "accent" in c ? "text-ink/60 group-hover:text-ink" : "text-white/50 group-hover:text-white",
-                  )}
-                />
-              </Link>
+              {"accent" in c ? (
+                <button
+                  type="button"
+                  aria-expanded={formOpen}
+                  aria-controls="quick-booking-panel"
+                  onClick={() => (formOpen ? setFormOpen(false) : openForm(true))}
+                  className="flex h-full w-full items-center justify-between gap-4 px-7 py-7 text-left transition-colors duration-500 hover:bg-[#c9a873] md:px-9 md:py-9"
+                >
+                  <span className="flex items-center gap-4">
+                    <Icon aria-hidden className="size-9 shrink-0 text-ink md:size-10" />
+                    <span className="font-serif text-[1.625rem] leading-none md:text-[2rem]">{title}</span>
+                  </span>
+                  <RiArrowDownLine
+                    aria-hidden
+                    className={cn("size-5 shrink-0 text-ink/70 transition-transform duration-500 ease-out-soft", formOpen && "rotate-180")}
+                  />
+                </button>
+              ) : (
+                <Link
+                  href={href}
+                  className="flex h-full items-center justify-between gap-4 px-7 py-7 transition-colors duration-500 hover:bg-white/[0.06] md:px-9 md:py-9"
+                >
+                  <span className="flex items-center gap-4">
+                    <Icon aria-hidden className="size-9 shrink-0 text-gold md:size-10" />
+                    <span className="font-serif text-[1.625rem] leading-none md:text-[2rem]">{title}</span>
+                  </span>
+                  <RiArrowRightUpLine
+                    aria-hidden
+                    className="size-5 shrink-0 text-white/50 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white"
+                  />
+                </Link>
+              )}
             </li>
           ))}
         </ul>
 
-        {/* Quick booking */}
-        <div className="mt-4 animate-fade [animation-delay:600ms]">
-          <QuickBooking />
+        {/* Quick booking — revealed by the "Book a Session" card */}
+        <div
+          id="quick-booking-panel"
+          inert={!formOpen}
+          className={cn(
+            "grid transition-[grid-template-rows,opacity,margin] duration-500 ease-out-soft",
+            formOpen ? "mt-4 grid-rows-[1fr] opacity-100" : "mt-0 grid-rows-[0fr] opacity-0",
+          )}
+        >
+          <div className="min-h-0 overflow-hidden">
+            <QuickBooking />
+          </div>
         </div>
 
         {/* Slider controls */}

@@ -69,7 +69,7 @@ export function Footer() {
                   )}
                 </li>
                 <li>
-                  <Link className="text-gold-light hover:text-white" href="/#book">Book a session</Link>
+                  <Link className="text-gold-light hover:text-white" href="/#quick-booking">Book a session</Link>
                 </li>
               </ul>
             </div>
