@@ -2,12 +2,23 @@ import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { ArrowUpRight, Check, LifeBuoy, ShieldCheck } from "lucide-react";
+import {
+  RiBookOpenLine,
+  RiFileList3Line,
+  RiTeamLine,
+  RiUserSearchLine,
+  RiVipCrown2Line,
+  RiWallet3Line,
+} from "@remixicon/react";
 import { Faq } from "./faq";
 import { divisions, type Division } from "@/lib/site";
 import { ButtonLink, Eyebrow, SectionHeading, tones } from "./kit";
 import { ProcessSection } from "./sections";
 import { Parallax, Reveal, SplitText, Stagger } from "./motion";
 import { TornEdge, Underline } from "./blocks";
+
+/** Icons for the HR service groups, in catalogue order. */
+const hrIcons = [RiUserSearchLine, RiFileList3Line, RiWallet3Line, RiBookOpenLine, RiTeamLine, RiVipCrown2Line];
 
 export function DivisionPage({ division }: { division: Division }) {
   const t = tones[division.tone];
@@ -163,6 +174,57 @@ export function DivisionPage({ division }: { division: Division }) {
           </div>
         </div>
       </section>
+
+      {/* HR services */}
+      {division.serviceGroups && (
+        <section id="hr-services" className="relative scroll-mt-28 bg-sand">
+          <TornEdge className="text-sand" variant={0} />
+          <div className="container-page section-y">
+            <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+              <div className="lg:col-span-6">
+                <SectionHeading tone={division.tone} eyebrow="HR services we offer" title="People solutions for" accent="growing organisations" />
+              </div>
+              <Reveal className="lg:col-span-6 lg:pt-12" delay={0.15}>
+                <p className="text-lead text-ink/75">
+                  From hiring the right people to developing and retaining them, we support every stage of the employee lifecycle.
+                </p>
+              </Reveal>
+            </div>
+            <Stagger as="ul" className="mt-14 grid gap-4 sm:grid-cols-2 lg:mt-20 lg:grid-cols-3 lg:gap-6">
+              {division.serviceGroups.map((g, i) => {
+                const Icon = hrIcons[i % hrIcons.length];
+                return (
+                  <li
+                    key={g.title}
+                    className="group flex h-full flex-col rounded-3xl bg-white p-8 transition-[transform,box-shadow] duration-700 ease-out-soft hover:-translate-y-1 hover:shadow-[0_30px_60px_-35px_rgba(24,31,48,0.4)] md:p-9"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className={cn("grid size-14 place-items-center rounded-full", t.soft, t.ink)}>
+                        <Icon aria-hidden className="size-7" />
+                      </span>
+                      <span className={cn("font-serif text-[2rem] italic leading-none", t.ink)}>
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                    </div>
+                    <h3 className="mt-7 text-h4">{g.title}</h3>
+                    <ul className="mt-5 space-y-3 text-muted">
+                      {g.items.map((item) => (
+                        <li key={item} className="flex items-start gap-3">
+                          <Check aria-hidden className={cn("mt-1 size-4 shrink-0", t.ink)} />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                );
+              })}
+            </Stagger>
+            <Reveal className="mt-12 flex justify-center">
+              <ButtonLink href={`/contact?enquiry=${division.slug}`}>Discuss your HR needs</ButtonLink>
+            </Reveal>
+          </div>
+        </section>
+      )}
 
       {/* Philosophy */}
       <section className={cn("relative overflow-x-clip text-white", isSoul ? "bg-soul-ink" : "bg-south-ink")}>

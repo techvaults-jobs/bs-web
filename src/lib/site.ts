@@ -54,6 +54,8 @@ export type Division = {
   secondaryAlt: string;
   pillars: { title: string; body: string }[];
   services: string[];
+  /** Grouped service catalogue (Southbridge HR services). */
+  serviceGroups?: { title: string; items: string[] }[];
   audience: string[];
   ctaLabel: string;
   faqs: { q: string; a: string }[];
@@ -173,6 +175,57 @@ export const divisions: Division[] = [
       "Business process improvement",
       "Strategic partnerships and market expansion",
     ],
+    serviceGroups: [
+      {
+        title: "Recruitment",
+        items: [
+          "Executive recruitment and headhunting",
+          "Permanent and contract staffing",
+          "Talent sourcing and placement",
+          "Background and reference checks",
+        ],
+      },
+      {
+        title: "HR Consultancy",
+        items: [
+          "HR policy development",
+          "Employee handbook development",
+          "Organisational restructuring",
+          "HR audits and compliance advisory",
+        ],
+      },
+      {
+        title: "Payroll & Personnel Management",
+        items: [
+          "Payroll administration",
+          "Employee records management",
+          "Leave and attendance management",
+          "Compensation and benefits advisory",
+        ],
+      },
+      {
+        title: "Learning & Development",
+        items: ["Corporate training", "Leadership development", "Staff capacity building", "Performance management"],
+      },
+      {
+        title: "Organisational Development",
+        items: [
+          "Employee engagement",
+          "Workplace culture development",
+          "Conflict resolution",
+          "Employee wellness and wellbeing programmes",
+        ],
+      },
+      {
+        title: "Executive Search & Staffing",
+        items: [
+          "C-suite recruitment",
+          "Senior management recruitment",
+          "Confidential executive headhunting",
+          "Domestic and international talent sourcing",
+        ],
+      },
+    ],
     audience: [
       "Entrepreneurs & business owners",
       "Executives & leadership teams",
@@ -244,6 +297,7 @@ export const sessionTypes = [
   { value: "confidence", label: "Self-esteem & confidence" },
   { value: "assessment", label: "Psychological wellness assessment" },
   { value: "executive", label: "Executive / business consultation" },
+  { value: "hr", label: "HR services consultation" },
 ] as const;
 
 export const heroSlides = [
