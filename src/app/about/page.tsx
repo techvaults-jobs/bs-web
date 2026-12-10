@@ -80,18 +80,26 @@ export default function AboutPage() {
       {/* Founder */}
       <section id="founder" className="section-y bg-sand">
         <div className="container-page grid gap-12 lg:grid-cols-12 lg:gap-20">
-          <Reveal variant="wipe" className="lg:col-span-5">
+          <Reveal className="lg:col-span-5">
             {site.founderPortrait ? (
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-sand">
-                <Image
-                  src={site.founderPortrait}
-                  alt={`Portrait of ${site.founder}`}
-                  fill
-                  placeholder="blur"
-                  sizes="(min-width: 1024px) 32rem, 100vw"
-                  className="object-cover"
-                />
-              </div>
+              <figure className="relative mx-auto max-w-md pb-3 pr-3 md:pb-5 md:pr-5 lg:max-w-none">
+                <div aria-hidden className="absolute inset-0 left-3 top-3 rounded-[2rem] border border-gold md:left-5 md:top-5" />
+                <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-ink">
+                  <Image
+                    src={site.founderPortrait}
+                    alt={`Portrait of ${site.founder}, founder of ${site.name}`}
+                    fill
+                    placeholder="blur"
+                    sizes="(min-width: 1024px) 32rem, (min-width: 640px) 28rem, 100vw"
+                    className="object-cover object-[60%_20%]"
+                  />
+                  <div aria-hidden className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-ink/85 via-ink/40 to-transparent" />
+                  <figcaption className="absolute inset-x-0 bottom-0 p-6 text-white md:p-8">
+                    <p className="font-serif text-[1.375rem] leading-tight md:text-[1.625rem]">{site.founder}</p>
+                    <p className="mt-1 text-[0.8125rem] font-medium uppercase tracking-[0.18em] text-gold-light">Founder &amp; Owner</p>
+                  </figcaption>
+                </div>
+              </figure>
             ) : (
             <div className="relative flex aspect-[4/5] flex-col justify-between overflow-hidden rounded-[2rem] bg-ink p-8 text-ivory md:p-10">
               <div

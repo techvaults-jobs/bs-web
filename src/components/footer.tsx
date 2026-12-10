@@ -9,8 +9,6 @@ async function Year() {
   return new Date().getFullYear();
 }
 
-const pending = <span className="text-white/80">To be confirmed</span>;
-
 /** Template footer: navy panel with torn top edge, large serif links and a darker bottom bar. */
 export function Footer() {
   return (
@@ -39,7 +37,7 @@ export function Footer() {
 
           <div className="mt-10 h-px bg-white/20" />
 
-          <div className="mt-10 grid gap-10 sm:grid-cols-3">
+          <div className="mt-10 grid gap-10 sm:grid-cols-[0.8fr_1.35fr_1fr]">
             <div>
               <h2 className="eyebrow text-[0.8125rem]! text-gold-light">Links</h2>
               <ul className="mt-4 space-y-2 text-white/85">
@@ -53,20 +51,15 @@ export function Footer() {
               <h2 className="eyebrow text-[0.8125rem]! text-gold-light">Contact</h2>
               <ul className="mt-4 space-y-2 text-white/85">
                 <li>
-                  E:{" "}
-                  {site.contact.email ? (
-                    <a className="hover:text-white" href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
-                  ) : (
-                    pending
-                  )}
+                  <a className="[overflow-wrap:anywhere] hover:text-white" href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
                 </li>
                 <li>
-                  T:{" "}
-                  {site.contact.phone ? (
-                    <a className="hover:text-white" href={`tel:${site.contact.phone}`}>{site.contact.phone}</a>
-                  ) : (
-                    pending
-                  )}
+                  <a className="[overflow-wrap:anywhere] hover:text-white" href={`mailto:${site.contact.southbridgeEmail}`}>
+                    {site.contact.southbridgeEmail}
+                  </a>
+                </li>
+                <li>
+                  <a className="hover:text-white" href={`tel:${site.contact.phoneHref}`}>{site.contact.phone}</a>
                 </li>
                 <li>
                   <Link className="text-gold-light hover:text-white" href="/#quick-booking">Book a session</Link>

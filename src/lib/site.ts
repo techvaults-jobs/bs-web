@@ -10,6 +10,8 @@ import soulSession from "../../public/images/ng/hero-1.jpg";
 import soulCouples from "../../public/images/ng/hands-lagos.jpg";
 import southPartnership from "../../public/images/ng/hero-2.jpg";
 import southTowers from "../../public/images/ng/portrait-man.jpg";
+import founderPortrait from "../../public/images/founder/founder-portrait.jpg";
+import founderSquare from "../../public/images/founder/founder-square.jpg";
 
 export const siteUrl =
   process.env.SITE_URL ??
@@ -21,11 +23,15 @@ export const site = {
   description:
     "The Big Sek Group is a diversified business group delivering professional services across behavioural health, psychological wellness, executive consulting and strategic business advisory.",
   founder: "Babatola Sekinat Moromoke",
-  /** Set to an imported portrait (e.g. `import p from "../../public/images/founder.jpg"`) once supplied. */
-  founderPortrait: null as StaticImageData | null,
+  /** 4:5 portrait for the About page; square head-and-shoulders crop for circular frames. */
+  founderPortrait: founderPortrait as StaticImageData | null,
+  founderSquare,
   contact: {
-    email: null as string | null,
-    phone: null as string | null,
+    email: "thebigsekgroup@gmail.com",
+    southbridgeEmail: "southbridgeconsults@gmail.com",
+    /** Display format; `phoneHref` is the international form for tel: links. */
+    phone: "0809 023 3341",
+    phoneHref: "+2348090233341",
     social: null as string | null,
   },
 };

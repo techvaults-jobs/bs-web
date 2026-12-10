@@ -11,7 +11,7 @@ import {
   RiWallet3Line,
 } from "@remixicon/react";
 import { Faq } from "./faq";
-import { divisions, type Division } from "@/lib/site";
+import { divisions, site, type Division } from "@/lib/site";
 import { ButtonLink, Eyebrow, SectionHeading, tones } from "./kit";
 import { ProcessSection } from "./sections";
 import { Parallax, Reveal, SplitText, Stagger } from "./motion";
@@ -219,8 +219,14 @@ export function DivisionPage({ division }: { division: Division }) {
                 );
               })}
             </Stagger>
-            <Reveal className="mt-12 flex justify-center">
+            <Reveal className="mt-12 flex flex-col items-center gap-4 text-center">
               <ButtonLink href={`/contact?enquiry=${division.slug}`}>Discuss your HR needs</ButtonLink>
+              <p className="text-muted">
+                or email{" "}
+                <a href={`mailto:${site.contact.southbridgeEmail}`} className="font-semibold text-south-ink underline underline-offset-4">
+                  {site.contact.southbridgeEmail}
+                </a>
+              </p>
             </Reveal>
           </div>
         </section>

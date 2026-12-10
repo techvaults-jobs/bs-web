@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import {
   RiCalendarLine,
@@ -10,7 +10,7 @@ import {
   RiSearchEyeLine,
 } from "@remixicon/react";
 import { cn } from "@/lib/utils";
-import { approach, homeServices, type Division } from "@/lib/site";
+import { approach, homeServices, site, type Division } from "@/lib/site";
 import { ButtonLink, Eyebrow, SectionHeading } from "./kit";
 import { CheckList, Scribble, TornEdge, Underline } from "./blocks";
 import { Reveal, Stagger } from "./motion";
@@ -170,7 +170,7 @@ export function CirclePhoto({
   disc,
   dot,
 }: {
-  src: string;
+  src: string | StaticImageData;
   alt: string;
   dark?: boolean;
   disc?: string;
@@ -180,7 +180,14 @@ export function CirclePhoto({
     <div className="relative mx-auto aspect-square w-full max-w-[34rem]">
       <div className={cn("absolute inset-[4%] translate-x-[4%] translate-y-[3%] rounded-full", disc ?? (dark ? "bg-ink-950" : "bg-[#e6dfd3]"))} />
       <div className="absolute inset-[4%] overflow-hidden rounded-full">
-        <Image src={src} alt={alt} fill sizes="(min-width: 1024px) 34rem, 90vw" className="object-cover object-[50%_25%]" />
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          placeholder={typeof src === "string" ? "empty" : "blur"}
+          sizes="(min-width: 1024px) 34rem, 90vw"
+          className="object-cover object-[50%_25%]"
+        />
       </div>
       <Scribble
         className={cn("absolute -left-[2%] top-0 w-[30%] animate-[float_9s_ease-in-out_infinite]", dark ? "text-white/80" : "text-ink/70")}
@@ -288,7 +295,13 @@ export function LeadershipSection({ founder }: { founder: string }) {
           </Reveal>
         </div>
         <Reveal variant="scale" className="lg:col-span-6">
-          <CirclePhoto src="/images/ng/community.jpg" alt="A group of Nigerian friends laughing together" />
+          <div className="relative mx-auto max-w-[34rem]">
+            <CirclePhoto src={site.founderSquare} alt={`${founder}, founder of ${site.name}`} />
+            <div className="absolute bottom-[6%] left-0 rounded-2xl bg-white px-5 py-4 shadow-[0_24px_50px_-30px_rgba(24,31,48,0.55)] sm:left-[2%] md:px-6">
+              <p className="font-serif text-[1.125rem] leading-tight text-ink md:text-[1.25rem]">{founder}</p>
+              <p className="mt-1 text-[0.8125rem] font-medium tracking-wide text-gold-ink">Founder &amp; Owner</p>
+            </div>
+          </div>
         </Reveal>
       </div>
     </section>

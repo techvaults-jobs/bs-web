@@ -49,7 +49,9 @@ const jsonLd = {
   url: siteUrl,
   description: site.description,
   slogan: site.tagline,
-  founder: { "@type": "Person", name: site.founder },
+  email: site.contact.email,
+  telephone: site.contact.phoneHref,
+  founder: { "@type": "Person", name: site.founder, image: `${siteUrl}${site.founderSquare.src}` },
   subOrganization: divisions.map((d) => ({
     "@type": "Organization",
     name: d.name,

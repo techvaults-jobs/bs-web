@@ -13,8 +13,9 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   const details = [
-    { icon: Mail, label: "Email", value: site.contact.email, href: site.contact.email && `mailto:${site.contact.email}` },
-    { icon: Phone, label: "Telephone", value: site.contact.phone, href: site.contact.phone && `tel:${site.contact.phone}` },
+    { icon: Mail, label: "General enquiries & The Resilient Soul", value: site.contact.email, href: `mailto:${site.contact.email}` },
+    { icon: Mail, label: "Southbridge Consulting", value: site.contact.southbridgeEmail, href: `mailto:${site.contact.southbridgeEmail}` },
+    { icon: Phone, label: "Telephone", value: site.contact.phone, href: `tel:${site.contact.phoneHref}` },
   ];
 
   return (
@@ -34,7 +35,7 @@ export default function ContactPage() {
           </Reveal>
 
           <Stagger className="space-y-6 lg:col-span-5">
-            <div className="rounded-3xl bg-ink p-8 text-ivory md:p-10">
+            <div className="rounded-3xl bg-ink p-6 text-ivory sm:p-8 md:p-10">
               <h2 className="eyebrow font-sans text-gold">Direct contact</h2>
               <ul className="mt-6 space-y-6">
                 {details.map(({ icon: Icon, label, value, href }) => (
@@ -42,13 +43,9 @@ export default function ContactPage() {
                     <Icon aria-hidden className="mt-1 size-5 shrink-0 text-gold" />
                     <div>
                       <p className="text-sm text-ivory/60">{label}</p>
-                      {value && href ? (
-                        <a href={href} className="text-lg hover:text-gold">
-                          {value}
-                        </a>
-                      ) : (
-                        <p className="text-lg text-ivory/60">To be confirmed</p>
-                      )}
+                      <a href={href} className="[overflow-wrap:anywhere] text-[0.9375rem] hover:text-gold sm:text-lg">
+                        {value}
+                      </a>
                     </div>
                   </li>
                 ))}
