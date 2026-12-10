@@ -91,7 +91,7 @@ export default function AboutPage() {
                     fill
                     placeholder="blur"
                     sizes="(min-width: 1024px) 32rem, (min-width: 640px) 28rem, 100vw"
-                    className="object-cover object-[60%_20%]"
+                    className="object-cover object-[50%_20%]"
                   />
                   <div aria-hidden className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-ink/85 via-ink/40 to-transparent" />
                   <figcaption className="absolute inset-x-0 bottom-0 p-6 text-white md:p-8">
